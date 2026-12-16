@@ -10,6 +10,8 @@
 |---|---|
 | `IOT期末.pdf` | 期末書面報告（40 頁） |
 | `iot_final.ipynb` | 分析、建模與 Streamlit 示範程式（Colab） |
+| `期末簡報_車聯網UBI.pptx` | 期末簡報 |
+| `telematics_syn-032021.csv` | 原始資料 |
 | `latex/` | Overleaf 上的 LaTeX 原始檔：`main.tex`、`圖片/`（EDA、相關係數、特徵重要性、混淆矩陣、研究流程圖）、`UBI 風險評估/`（Streamlit 示範截圖） |
 
 ## 資料集
@@ -18,7 +20,6 @@
   - 下載：http://www2.math.uconn.edu/~valdez/data.html
   - 論文：So, B., Boucher, J.-P., & Valdez, E. A. (2021). Synthetic Dataset Generation of Driver Telematics. *Risks*, 9(4), 58. — https://doi.org/10.3390/risks9040058
 
-原始資料（約 36MB）與期末簡報（約 64MB）只留在本機，沒有上傳。
 
 ## 參考文獻
 
