@@ -1,14 +1,3 @@
-# 資料與模型檔太大，只留在本機
-*.pt
-*.pkl
-*.pth
-__pycache__/
 .ipynb_checkpoints/
+__pycache__/
 catboost_info/
-airbnb,taipei.csv
-example.md
-
-# 報告沒用到的圖與測試檔（只留本機）
-heatmap_with_annot.png
-image-8.png
-image.png
