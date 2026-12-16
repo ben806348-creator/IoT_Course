@@ -34,4 +34,4 @@
 ## 資料集
 
 - Remote Health Monitoring and Fall Detection in Elderly People（Mendeley Data，模擬資料，612 筆、17 位受試者）— https://data.mendeley.com/datasets/tf56mbyg69
-- 本機檔名：`healthmonitoringandfalldetection.csv`（沒有上傳，請從上面的連結下載）
+- 原始檔 `healthmonitoringandfalldetection.csv` 在 Google 雲端，沒有放進 repo，請從上面的連結下載
