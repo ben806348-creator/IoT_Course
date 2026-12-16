@@ -1,5 +1,2 @@
-# 原始資料與大型簡報（只留本機）
-telematics_syn-032021.csv
-*.pptx
 .ipynb_checkpoints/
 __pycache__/
