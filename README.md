@@ -1,6 +1,6 @@
-# HW5｜穿戴裝置健康監測與跌倒偵測
+# Case 5｜穿戴裝置健康監測與跌倒偵測
 
-物聯網與大數據策略課程作業 5（AI-Driven IoT）。使用穿戴式感測器的生理訊號（心率、血氧、體溫）與動作訊號（三軸加速度、陀螺儀），分類健康狀態：Normal、Hypertension、Hypotension、Fever、Hypoxia、Fall。
+物聯網與大數據策略課程 Case 5（AI-Driven IoT）。使用穿戴式感測器的生理訊號（心率、血氧、體溫）與動作訊號（三軸加速度、陀螺儀），分類健康狀態：Normal、Hypertension、Hypotension、Fever、Hypoxia、Fall。
 
 ## 內容
 
