@@ -1,0 +1,1277 @@
+\documentclass[12pt]{article}
+
+% =====================================================
+% 1. 編譯與字型設定
+% =====================================================
+% 請使用 XeLaTeX 編譯（TeXShop 可在左上角選 XeLaTeX）
+\usepackage{fontspec}
+\usepackage{xeCJK}
+
+% 中文字型：TeXShop / Mac 通常可用
+% 如果 Noto Serif CJK TC 無法編譯，可改成 Songti TC 或 PingFang TC
+\setCJKmainfont{Noto Serif CJK TC}
+\setmainfont{TeX Gyre Termes}
+
+% =====================================================
+% 2. 版面設定
+% =====================================================
+\usepackage{geometry}
+\geometry{
+    a4paper,
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm
+}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\usepackage{ragged2e}
+\AtBeginDocument{\justifying}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+
+\usepackage{indentfirst} % 確保每章節的第一段也強制縮進
+\setlength{\parindent}{2em} % 2em 代表兩個目前字體大小的寬度（即空兩格）
+
+% =====================================================
+% 3. 數學與表格
+% =====================================================
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+
+% =====================================================
+% 4. 圖片與浮動物件
+% =====================================================
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{caption}
+
+% 圖片資料夾設定
+% 建議你把所有圖片放在 images 資料夾
+% 之後圖片就可以寫 {真實IC結果.png}，不用每次寫 images/
+\graphicspath{
+  {./圖片庫/期中/}
+  {./圖片庫/期末/RF/}
+  {./圖片庫/期末/真實/}
+  {./圖片庫/期末/NN/}
+}
+
+% 圖片標題中文化
+\renewcommand{\figurename}{圖}
+\renewcommand{\tablename}{表}
+
+% 圖片 caption 樣式
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    labelsep=space
+}
+
+% =====================================================
+% 5. 顏色與框線
+% =====================================================
+\usepackage{xcolor}
+\definecolor{linkBlue}{HTML}{1F4E79}
+\definecolor{codeBg}{HTML}{F7F7F7}
+\definecolor{codeFrame}{HTML}{D9D9D9}
+\definecolor{codeKeyword}{HTML}{003B73}
+\definecolor{codeComment}{HTML}{6A737D}
+\definecolor{codeString}{HTML}{A31515}
+
+\usepackage[most]{tcolorbox}
+
+% 一般重點框
+\newtcolorbox{infobox}{
+    colback=gray!5,
+    colframe=gray!50,
+    arc=2mm,
+    boxrule=0.6pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt
+}
+
+% 方法說明框
+\newtcolorbox{methodbox}{
+    colback=blue!3,
+    colframe=blue!45!black,
+    arc=2mm,
+    boxrule=0.7pt,
+    left=8pt,
+    right=8pt,
+    top=6pt,
+    bottom=6pt
+}
+
+% =====================================================
+% 6. 條列設定
+% =====================================================
+\usepackage{enumitem}
+
+\setlist[itemize]{
+    itemsep=0.35em,
+    topsep=0.5em,
+    leftmargin=2em
+}
+
+\setlist[enumerate,1]{
+    label=\arabic*.,
+    itemsep=0.4em,
+    topsep=0.6em,
+    leftmargin=2em
+}
+
+\setlist[enumerate,2]{
+    label=(\arabic*),
+    itemsep=0.3em,
+    topsep=0.4em,
+    leftmargin=3.5em
+}
+
+\setlist[enumerate,3]{
+    label=(\alph*),
+    itemsep=0.25em,
+    topsep=0.3em,
+    leftmargin=5em
+}
+
+% =====================================================
+% 7. 章節與目錄設定：1 / 1.1 / 1.1.1
+% =====================================================
+\usepackage{titlesec}
+\usepackage{tocloft}
+
+% 章節編號格式
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\thesubsection.\arabic{subsubsection}}
+
+% 讓 subsection 也出現在目錄
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{2}
+
+\setcounter{secnumdepth}{3}
+
+% 章節標題格式
+\definecolor{titleBlue}{HTML}{004E98}
+
+% ----- 大標題： 顏色 + 下方分隔線 -----
+\titleformat{\section}
+  {\Large\bfseries\color{titleBlue}}
+  {\thesection}
+  {0.8em}
+  {}
+  [\vspace{0.5em}\color{titleBlue}\titlerule]
+
+% ----- 層級二：顏色 -----
+\titleformat{\subsection}
+  {\large\bfseries\color{titleBlue}}
+  {\thesubsection}
+  {0.8em}
+  {}
+
+\definecolor{subsubBlue}{HTML}{3A6EA5}
+
+% ----- 層級三：更淺顏色 -----
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{subsubBlue}}
+  {\thesubsubsection}
+  {0.8em}
+  {}
+
+\titlespacing*{\section}{0pt}{1.2em}{1.2em}
+\titlespacing*{\subsection}{0pt}{1em}{0.6em}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0.4em}
+
+% 標題前後距離
+\titlespacing*{\section}{0pt}{1.2em}{1em}
+\titlespacing*{\subsection}{0pt}{1em}{0.6em}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0.4em}
+
+% 目錄中文化
+\renewcommand{\contentsname}{目錄}
+
+% 目錄標題置中
+\renewcommand{\cfttoctitlefont}{\Large\bfseries\hfil}
+\renewcommand{\cftaftertoctitle}{\hfil}
+
+% 目錄編號寬度
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecnumwidth}{3.8em}
+\setlength{\cftsubsubsecnumwidth}{4.8em}
+
+% 目錄行距微調
+\setlength{\cftbeforesecskip}{0.8em}
+\setlength{\cftbeforesubsecskip}{0.15em}
+\setlength{\cftbeforesubsubsecskip}{0.1em}
+
+% 目錄第一層 section：字體加大、加粗
+\renewcommand{\cftsecfont}{\large\bfseries}
+\renewcommand{\cftsecpagefont}{\large\bfseries}
+
+% 目錄第二層 subsection：維持正常大小
+\renewcommand{\cftsubsecfont}{\normalsize}
+\renewcommand{\cftsubsecpagefont}{\normalsize}
+
+% 目錄第三層 subsubsection：如果有顯示，稍微小一點
+\renewcommand{\cftsubsubsecfont}{\small}
+\renewcommand{\cftsubsubsecpagefont}{\small}
+
+% =====================================================
+% 10. 常用自訂指令
+% =====================================================
+
+% 統一英文縮寫格式
+\newcommand{\OLS}{\text{OLS}}
+\newcommand{\IC}{\text{IC}}
+\newcommand{\BM}{\text{B/M}}
+\newcommand{\TWII}{\text{TWII}}
+
+% =====================================================
+% 11. 超連結設定
+% =====================================================
+\usepackage[
+    colorlinks=true,
+    linkcolor=black,
+    urlcolor=blue,
+    citecolor=blue,
+    linktoc=all
+]{hyperref}
+
+\usepackage{bookmark}
+
+% 快速建立「前往附錄」連結
+\newcommand{\toappendix}[2]{%
+    \hyperref[#1]{\textcolor{subsubBlue}{#2}}%
+}
+
+% 快速建立「返回正文」連結
+\newcommand{\backtotext}[2]{%
+    \hyperref[#1]{\textcolor{subsubBlue}{#2}}%
+}
+
+\begin{document}
+\pagenumbering{gobble}
+
+% =====================================================
+% 封面
+% =====================================================
+\begin{titlepage}
+    \centering
+
+    \vspace*{2.2cm}
+
+    {\Huge\bfseries 車載物聯網資料於 UBI 車險出險風險預測\\[0.4em]
+    與保費分級之應用 \par}
+
+    \vspace{1.5cm}
+
+    {\Large 期末專題報告 \par}
+
+    \vspace{2.2cm}
+
+    {\large
+    \begin{tabular}{rl}
+        課程名稱： & 物聯網與大數據策略 \\
+        組別： & 第 4 組 \\
+        系級： & 資料科學系 \\
+    \end{tabular}
+    }
+
+    \vspace{1.8cm}
+
+    {\Large\bfseries 組員名單 \par}
+
+    \vspace{0.6cm}
+
+    {\large
+    \begin{tabular}{ccc}
+        \toprule
+        學號 & 姓名 \\
+        \midrule
+        14373013 & 翁宇蓁 \\
+        11155306 & 陳怡薰 \\
+        \bottomrule
+    \end{tabular}
+    }
+
+    \vfill
+
+    {\large 2026 年 6 月 7 日 \par}
+
+\end{titlepage}
+% =====================================================
+% 摘要
+% =====================================================
+\newpage
+\begin{center}
+    {\Large\bfseries 摘要}
+\end{center}
+
+隨著車載物聯網與 Telematics 技術發展，保險公司能夠蒐集駕駛者的實際行為資料，例如行駛里程、急加速、急煞車、轉彎強度與行駛時段等資訊。相較於傳統車險主要依賴年齡、車齡、地區與過去出險紀錄等靜態變數，Usage-Based Insurance（UBI）可進一步根據駕駛者的實際使用情形與駕駛行為進行風險評估與保費分級。
+
+本研究使用 Synthetic Driver Telematics Dataset 作為分析資料，先透過探索性資料分析了解出險比例、理賠金額分布與主要駕駛行為變數特性，再建立是否出險之二元分類目標變數。模型部分比較 Logistic Regression、Random Forest 與 Gradient Boosting 三種分類模型，並使用 Accuracy、Precision、Recall、F1-score、ROC-AUC 與 PR-AUC 進行評估。由於出險樣本比例偏低，本研究進一步針對 Random Forest 進行分類門檻調整，以改善模型在少數類別上的辨識能力。
+
+研究結果顯示，Random Forest 在整體模型表現上較佳，且在分類門檻調整後能於 Precision 與 Recall 之間取得較佳平衡。特徵重要性分析顯示，行駛時間型態、行駛暴露量與 Telematics 駕駛行為變數皆對出險風險預測具有影響。最後，本研究建置 UBI 風險評估展示系統，透過駕駛資料 ID 查詢出險風險機率、PR 行為風險分數、綜合風險指數與試算保費，作為 UBI 車險風險分級與保費調整之應用示範。
+
+\vspace{1em}
+
+\noindent\textbf{關鍵字：} 車載物聯網、Telematics、UBI 車險、出險風險預測、Random Forest、風險分級
+
+% =====================================================
+% 目錄
+% =====================================================
+\newpage
+\tableofcontents
+\newpage
+
+% =====================================================
+% 1. 緒論
+% =====================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\section{緒論}
+
+\subsection{研究背景}
+
+隨著全球資訊科技的快速演進，物聯網（Internet of Things, IoT）與工業自動化的未來發展願景正深刻改變各個產業的運作模式。特別是在智慧城市與物聯網的交會應用下 ，車載物聯網（Internet of Vehicles, IoV）與 Telematics 技術日趨成熟，使得保險產業得以獲取大量且精細的行車數據，這也成為車載裝置物聯網技術應用於 UBI（Usage-Based Insurance）車險的重要基石。
+
+回顧 UBI 車險的發展背景與當前產業界所面臨的主要痛點，傳統車險的風險評估與保費定價機制高度仰賴靜態特徵。保險公司通常藉由被保險人年齡、車齡、個人信用分數 以及過去的無出險年數 等歷史指標來決定保費級距。然而，這些靜態特徵難以即時且客觀地反映駕駛者在實際道路環境中的動態操作差異。針對現有資料數據模型設計的不足，UBI 車載裝置技術 提供了突破性的解決方案，能夠全方位捕捉駕駛者的實際行為軌跡。
+
+具體而言，透過車載感測器，系統能精準量化駕駛習慣，記錄諸如急轉彎總次數、急煞車總次數 與急加速總次數 等容易引發事故的高風險操作；在用車情境方面，模型可進一步分析駕駛行為暴露於不同風險時段的比例，涵蓋週末駕駛佔比、下午尖峰駕駛佔比 以及上午尖峰駕駛佔比；同時，在車輛使用量方面，更能精確計算總駕駛里程、年駕駛里程 及每週平均用車天數。這些多維度的高解析度特徵資料，成功推動了車險定價邁向 UBI 個人化風險動態調整的全新時代。
+
+\subsection{研究動機}
+
+儘管產業界對於 UBI 具有高度期待，但目前在實務推廣與 UBI 車載裝置現況上仍遭遇諸多挑戰與困境。本研究在進行資料集說明及處理的過程中發現，車險理賠數據普遍存在極端的類別不平衡（Class Imbalance）現象。根據資料集中的出險次數統計圖表顯示，高達 95.73\% 的樣本屬於未曾申請理賠的正常駕駛群體，而真正發生事故並具有出險紀錄的樣本僅佔整體的 4.27\%。這種嚴重傾斜的資料結構，導致傳統依賴準確率（Accuracy）的監督式預測出險模型容易失效，模型往往會為了追求高準確率而忽視少數但具備高風險的出險樣本。
+
+此外，本研究認為風險評估不應僅以「過去是否發生事故」作為唯一的判斷標準。在那些被歷史數據歸類為未出險的正常駕駛中，極可能隱藏著平時行車習慣不佳、具備潛在極端行為的個體。若無適當機制加以識別，將對保險公司的長期風險控管造成龐大隱患。因此，本研究的動機在於透過更深度的模型數據分析技術，不僅針對不平衡資料進行預測模型的演算法優化，更進一步結合非監督式機器學習，精準辨識出資料庫中的異常駕駛。透過將異常偵測機制完美融入 UBI 個人化風險動態調整框架中，保險公司將能更主動地進行風險預警與保費精算。
+
+\subsection{研究目的}
+
+基於上述背景與動機，本研究期望透過嚴謹的研究設計架構流程 \cite{so2021}，結合傳統靜態屬性與車載物聯網動態數據，發展出一套具備高鑑別度與實務應用價值的車險定價系統。本研究之具體目的詳列如下：
+
+\begin{enumerate}
+    \item \textbf{優化資料預處理與特徵工程：} 針對實際 UBI 資料集進行深入的說明及處理 \cite{guillen2019}，特別是為解決高達 95.73\% 與僅有 4.27\% 的極端出險不平衡分布，研擬適當的資料抽樣技術與特徵轉換策略，以還原真實風險樣貌。
+    \item \textbf{建構精準的預測出險模型：} 深度整合傳統靜態特徵（如被保險人年齡、車齡）與 Telematics 動態數據，包含車輛使用量、駕駛習慣 及不同時段的用車情境 等核心變數，建立高穩健性且不偏誤的預測出險模型。
+    \item \textbf{開發非監督式異常偵測機制：} 為了彌補單一監督式分類模型的盲區，本研究透過高階數據分析，導入非監督式學習演算法，主動挖掘出隱藏在帳面上屬於正常駕駛名單中，但實際上已頻繁展現潛在極端行為 的異常駕駛個案。
+    \item \textbf{設計動態保費計算機制：} 基於精準的模型預測結果與 UBI 個人化風險動態調整理念，設計一套公平且具備安全駕駛誘因的保費計算設計 \cite{usman2024}，使保險定價能夠根據動態行為特徵真實反映每位駕駛者的實際風險水平。
+    \item \textbf{系統實作與視覺化展示：} 為了驗證模型架構的落地可行性並提供企業實務參考，本研究開發專屬的網頁版風險評估系統，並匯入多樣化的系統範例數據 進行互動式的網頁版輸出成果展示，最終統整分析結果提出具體的學術與實務結論。
+\end{enumerate}
+
+% =====================================================
+% 2. 資料集介紹
+% =====================================================
+\newpage
+\section{資料集介紹}
+
+\subsection{資料來源與特徵說明}
+
+本研究使用 So et al. \cite{so2021} 所公開發表之 Synthetic Driver Telematics Dataset 作為主要分析與建模的資料來源。在現代車聯網（IoV）與保險科技（InsurTech）的研究領域中，由於真實世界的 Telematics 行車動態數據往往涉及高度敏感的個人隱私（如確切行車軌跡、GPS 定位點與個人日常作息），保險公司通常難以對外公開完整的原始內部資料。因此，採用經由嚴謹演算法模擬且保留真實行車數據分佈特性的合成資料集（Synthetic Dataset），不僅能有效迴避學術倫理與隱私權爭議，亦能提供一個客觀、公開且具備重現性的驗證基礎。
+
+該資料集規模龐大，總共收錄了 100,000 筆獨立的觀測資料，並涵蓋多達 52 個原始特徵欄位（Features）。在資料結構上，每一筆獨立資料皆可視為一位駕駛者（或一張獨立的車險保單）在特定觀察期間內的完整行為履歷與保險紀錄。為了建立高效的預測出險模型與非監督式異常偵測架構，本研究針對資料集中的 52 個欄位進行梳理，並依據其資訊意涵與應用場景，系統性地劃分為以下幾大核心特徵構面：
+
+\subsubsection{傳統保險靜態特徵 (Static Features)}
+本構面涵蓋了傳統車險定價中最常使用的基準變數，主要用於反映被保險人與車輛的基礎背景屬性。雖然屬性呈現靜態，但仍是決定基本費率的重要基石。具體特徵包含：
+\begin{itemize}
+    \item \textbf{被保險人年齡：} 駕駛人的年紀通常與其駕駛經驗、臨場反應能力及風險承擔偏好具有高度相關性。
+    \item \textbf{車齡：} 車輛的出廠年份與折舊程度，不僅影響車輛的機械安全性，亦與發生事故後的理賠修復成本息息相關。
+    \item \textbf{信用分數：} 財務穩定度在國外實證研究中常被證明與個人的風險規避態度呈正向關聯，是保險核保評估的重要輔助指標。
+    \item \textbf{無出險年數：} 過去的良好駕駛紀錄，為傳統精算模型中預測未來是否可能發生事故的最核心歷史依據。
+\end{itemize}
+
+\subsubsection{車載物聯網動態特徵 (Telematics Features)}
+此部分為實踐 UBI（Usage-Based Insurance）車險定價與異常駕駛行為分析的關鍵。透過車載裝置所蒐集到的高頻率動態數據，本研究進一步將其細分為三個分析子維度：
+\begin{itemize}
+    \item \textbf{車輛使用量 (Vehicle Usage)：} 包含「總駕駛里程」、「年駕駛里程」以及「每週平均用車天數」。相較於傳統車險僅粗略劃分為通勤或家用，這些精確的里程與使用頻率數據，能直接量化駕駛者暴露於道路風險的絕對時間與距離（Exposure to Risk）。
+    \item \textbf{用車情境 (Driving Context)：} 記錄駕駛者暴露於不同外在環境與交通風險的比例，主要特徵包含「週末駕駛佔比」、「上午尖峰駕駛佔比」以及「下午尖峰駕駛佔比」。由於尖峰時段的車流密度極高，發生追撞或擦撞的機率顯著增加，這類環境變數能大幅提升風險評估的細緻度。
+    \item \textbf{駕駛習慣 (Driving Behavior)：} 聚焦於車輛操作的極端物理力學變化，涵蓋「急加速總次數」、「急煞車總次數」與「急轉彎總次數」。這三項指標是機器學習辨識異常駕駛與發掘潛在極端行為的核心特徵。過度頻繁的急劇操作通常暗示著該名駕駛者具有較高的攻擊性駕駛傾向或注意力不集中的問題。
+\end{itemize}
+
+\subsubsection{目標變數與極端資料不平衡特性 (Target Variables \& Class Imbalance)}
+在監督式學習的框架下，本資料集提供了真實的保險理賠結果，包含「出險次數」與「理賠金額」，這些欄位被明確設定為模型訓練的目標變數（Target Variables）。
+
+然而，在進行前期的資料集說明與處理時，本研究觀察到該資料集存在極端嚴重的類別不平衡（Class Imbalance）現象。根據全樣本 100,000 筆數據的出險次數統計分佈顯示：
+\begin{itemize}
+    \item 出險次數為 0 次（即觀測期間內未曾理賠之正常駕駛）的樣本高達 95,728 筆，佔總體比例之 95.73\%。
+    \item 出險次數為 1 次的樣本數為 4,061 筆，佔比降至 4.06\%。
+    \item 出險次數為 2 次與 3 次的高頻出險極端案例，分別僅有 200 筆（0.20\%）與 11 筆（0.01\%）。
+\end{itemize}
+綜上所述，曾實際發生過理賠（出險次數大於或等於 1 次）的總樣本數僅有 4,272 筆，整體佔比僅達 4.27\%。如此懸殊的正常與異常類別比例分佈，意味著若直接將原始數據輸入分類演算法進行訓練，極易造成模型對多數類別（未出險樣本）的過度擬合（Overfitting），進而失去對少數高風險樣本的預測能力。因此，針對此一資料特性，本研究後續必須導入進階的抽樣技術、分類門檻調整以及非監督式異常偵測演算法，方能有效建立穩健且高精準度的動態風險定價模型。
+
+\subsection{資料欄位說明}
+\label{sec:variable_description}
+
+本研究依照欄位性質，將原始資料變數分為傳統保險變數、行駛暴露量、行駛時間型態、駕駛行為變數與出險結果變數。表 \ref{tab:variable_group_summary} 為資料欄位分類總表；完整欄位中英文對照請見 \toappendix{app:variable_full_table}{附錄 A：完整欄位中英文對照表}。
+
+\begin{table}[H]
+\centering
+\caption{資料欄位分類總表}
+\label{tab:variable_group_summary}
+\begin{tabular}{p{3.2cm} p{6.2cm} p{5.2cm}}
+\toprule
+欄位類型 & 代表欄位 & 說明 \\
+\midrule
+傳統保險變數  
+& \texttt{Insured.age}、\texttt{Car.age}、\texttt{Credit.score}、\texttt{Years.noclaims}  
+& 描述駕駛者、車輛與過去保險紀錄等傳統車險定價資訊。 \\
+
+類別型保險變數
+& \texttt{Insured.sex}、\texttt{Marital}、\texttt{Car.use}、\texttt{Region}、\texttt{Territory}
+& 描述駕駛者基本屬性、車輛使用目的與地區資訊。 \\
+
+行駛暴露量
+& \texttt{Annual.miles.drive}、\texttt{Annual.pct.driven}、\texttt{Total.miles.driven}、\texttt{Avgdays.week}
+& 衡量駕駛者實際使用車輛的程度，反映暴露於道路風險的時間與里程。 \\
+
+行駛時間型態
+& \texttt{Pct.drive.mon}--\texttt{Pct.drive.sun}、\texttt{Pct.drive.wkday}、\texttt{Pct.drive.wkend}、\texttt{Pct.drive.rush am}、\texttt{Pct.drive.rush pm}
+& 描述駕駛者在不同星期、平假日與尖峰時段的行駛比例。 \\
+
+深夜行駛變數
+& \texttt{Pct.drive.2hrs}、\texttt{Pct.drive.3hrs}、\texttt{Pct.drive.4hrs}
+& 描述凌晨時段行駛比例，可作為高風險時段駕駛行為之參考。 \\
+
+急加速行為
+& \texttt{Accel.06miles}--\texttt{Accel.14miles}
+& 衡量不同門檻下的急加速行為，可反映駕駛平穩程度。 \\
+
+急煞車行為
+& \texttt{Brake.06miles}--\texttt{Brake.14miles}
+& 衡量不同門檻下的急煞車行為，可反映跟車距離、反應方式與駕駛風險。 \\
+
+轉彎強度
+& \texttt{Left.turn.intensity08}--\texttt{Left.turn.intensity12}、\texttt{Right.turn.intensity08}--\texttt{Right.turn.intensity12}
+& 衡量左轉與右轉的轉彎強度，可反映駕駛行為與車輛操控風格。 \\
+
+出險結果變數
+& \texttt{NB\_Claim}、\texttt{AMT\_Claim}
+& 分別代表出險次數與理賠金額，為本研究建構目標變數與分析出險結果的基礎。 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+為了進一步釐清表 \ref{tab:variable_group_summary} 中各類別欄位的計量經濟與統計意義，本研究針對關鍵群組進行深入解析。首先，在「急加速行為」與「急煞車行為」欄位群中，存在著從 \texttt{06miles} 到 \texttt{14miles} 的多個門檻變數（如 \texttt{Accel.06miles}, \texttt{Accel.08miles} 等）。這些欄位並非單純記錄總次數，而是代表在特定的加速度變化率（$\Delta v / \Delta t$）閾值下，車載感測器所偵測到的異常操作事件頻率。較低門檻（如 \texttt{06miles}）用以捕捉日常駕駛中較為頻繁的輕微趕迫操作，而高門檻（如 \texttt{14miles}）則直接對應極具危害性的潛在極端衝突事件。
+
+同理，「轉彎強度」區分為左轉與右轉，並伴隨 \texttt{intensity08} 至 \texttt{intensity12} 的強度分級。由於車輛在左轉與右轉時面臨的視線死角、路權交叉結構（如台灣左轉需注意對向直行車）各異，將橫向加速度（Lateral Acceleration）進行左右分離的精細測量，能協助模型解析駕駛人於路口交會處的跟車習慣與轉彎控制風格。最後，「深夜行駛變數」（涵蓋凌晨 2 至 4 小時不等的觀測窗口）被獨立於一般行駛時間型態之外，主因在於深夜時段普遍存在視線不良、疲勞駕駛、超速傾向高，以及他車違規率上升等複合型外部風險，這使該變數在精算風險評估中往往具備極高的統計顯著性。
+
+\subsection{目標變數定義}
+
+本研究之主要精算目標在於量化保單群體的出險機率（Claim Probability），而非單純預測最終的損失金額。在保險精算學（Actuarial Science）的實務建模中，理賠數據通常呈現高度的「零膨脹特性」（Zero-Inflation）與「右偏重尾分佈」（Heavy-Tailed Distribution）。若直接將理賠金額 \texttt{AMT\_Claim} 作為連續型目標變數進行迴歸分析，模型極易受到 95.73\% 零值樣本的絕對拉引，導致預測梯度崩塌，進而嚴重低估少數高額理賠樣本的真實風險水準。
+
+為了解決此一統計特性帶來的建模障礙，本研究採用兩階段定價框架（Two-Stage Frequency-Severity Framework）之第一階段思維：優先針對「是否發生理賠事件」進行高鑑別度的二元分類預測。因此，本研究將原始欄位中的出險次數 \texttt{NB\_Claim} 作為基礎，透過一個指示函數（Indicator Function）將其映射至二元決策空間，定義出具備精算預測意義的目標變數 \texttt{has\_claim}。當觀測期內之 \texttt{NB\_Claim} 大於 0 次時（代表不論出險次數多寡，該張保單已實質觸發至少一次理賠請求），設定變數值為 1；反之，若 \texttt{NB\_Claim} 恰好等於 0 次，則定義為 0，代表該保單於觀測期內為絕對安全樣本。其數學形式化定義如下所示：
+
+\begin{equation}
+has\_claim =
+\begin{cases}
+1, & \text{若 } NB\_Claim > 0 \\
+0, & \text{若 } NB\_Claim = 0
+\end{cases}
+\end{equation}
+
+透過此項二元化轉換，本研究得以將複雜的零膨脹理賠問題，轉化為機器學習領域中經典的「不平衡二元分類」與「非監督式異常偵測」雙轨任務。這不僅能大幅提升分類模型在不平衡結構下的收斂穩定度，更能藉由計算機率輸出值（Probability Score），直接作為後續 UBI 個人化風險動態調整與保費動態精算模型的機率因子。
+
+\subsection{資料與 IoT / Telematics 的關聯}
+
+本研究資料集的核心價值，在於其深度整合了傳統靜態保險核保特徵與透過物聯網技術（IoT）實時蒐集的遠程車載裝置（Telematics）行為數據。在傳統的汽車保險市場中，保險公司與投保人之間存在著嚴重的「資訊不對稱」（Information Asymmetry）問題，這往往會引發逆向選擇（Adverse Selection）與道德風險（Moral Hazard）。傳統保費定價模型僅能依賴年齡、性別、車齡等靜態代理變數（Proxy Variables）來粗略推估群體風險，卻完全無法衡量相同背景特徵的個體在真實道路上的駕駛行為差異。
+
+本資料集所收錄的 Telematics 數據，本質上即為高頻率 IoT 感測器訊號經過邊緣運算（Edge Computing）或雲端特徵工程（Feature Engineering）後的特徵表徵。車載物聯網裝置（如 OBD-II 晶片、智慧車載主機或高精度慣性測量單元 IMU）在車輛行駛過程中，以高頻率（如 10Hz 或更高）持續捕捉三軸加速度計（Accelerometer）與陀螺儀（Gyroscope）的物理訊號變化。當車輛發生劇烈的縱向減速（Longitudinal Deceleration）時，訊號經由演算法過濾與積分，若超過特定物理閾值，即被定義並累加為一筆「急煞車事件」；同理，橫向加速度（Lateral Acceleration）的劇烈波動則被轉化為「急轉彎強度」特徵。
+
+透過這些源自物聯網的 Telematics 數據，本研究的模型能夠將風險評估從「靜態特徵推估」全面提升至「動態行為監測」。這些動態特徵（如 \texttt{Accel.*}, \texttt{Brake.*}, \texttt{Pct.drive.rush pm}）提供了極具高解析度的個人化風險訊號。例如，兩位同樣為 40 歲且駕駛相同車齡車輛的被保險人，傳統模型會賦予其完全相同的保費級距；然而，透過 Telematics 數據，若偵測到其中一位駕駛人頻繁展現出高強度的急煞車與急加速（暗示其平時跟車距離過近且具攻擊性駕駛傾向），且其用車情境高度集中於下午尖峰高風險時段，系統即可即時捕捉到該個體所釋放出的高風險訊號。
+
+綜上所述，IoT 與 Telematics 資料的引入，徹底打破了傳統保險定價的靜態黑盒子。它不僅賦予數據模型在時間與空間維度上的動態感知能力，更為 UBI 車險提供了不可或缺的數據底座。這使得保險精算不再只是依賴過去歷史統計的被動補償，而是能夠根據每位駕駛人真實的動態駕駛風格，實現高度個人化的動態風險定價與主動式的安全風險預警。
+
+
+% =====================================================
+% 3. 研究方法
+% =====================================================
+\newpage
+\section{研究方法}
+
+\subsection{研究架構與實作流程}
+
+本研究以車載物聯網（IoV）與 Telematics 動態駕駛行為大數據為核心基礎，旨在克服傳統車險精算模型的資訊滯後性，建構一套兼具「監督式出險機率預測」與「非監督式潛在極端行為偵測」的雙軌機器學習架構，並以此架構為底座，實作 UBI（Usage-Based Insurance）個人化動態風險保費定價展示系統。為了確保研究方法具備高度的科學重現性與工程落地可行性，本研究之實作流程遵循嚴謹的資料科學標準流水線（Data Science Pipeline），整體研究設計架構流程共劃分為以下八個核心階段：
+
+\subsubsection{階段一：資料導入與高維特徵理解 (Data Ingestion \& High-Dimensional Understanding)}
+實作流程始於對 So et al. \cite{so2021} 合成駕駛人遠程資訊數據集（共計 100,000 筆樣本、52 個原始欄位）的結構化導入。此階段之重點在於對高維度物理訊號特徵進行底層資料型態（Data Types）的定義與分流，區分出連續型暴露量、計數型操作事件（如特定 G 力閾值下的急煞車次數）以及類別型傳統核保變數。同時，對數據庫進行缺失值完整性檢驗（Missing Value Audit）與異常值篩選，確保原始 IoT 訊號在進入特徵工程前不具備因感測器故障所引發的系統性雜訊。
+
+\subsubsection{階段二：多維度探索性資料分析 (Multi-Dimensional Exploratory Data Analysis, EDA)}
+在此階段，本研究針對資料集進行全方位的統計分佈探索。核心任務在於量化出險結果變數（\texttt{NB\_Claim}、\texttt{AMT\_Claim}）的統計特性，並繪製出險次數之經驗機率分佈圖。藉由 EDA 實證發現，樣本展現出極端嚴重的零膨脹（Zero-Inflation）與偏態特徵（其中 95.73\% 為未出險正常駕駛，僅 4.27\% 為出險高風險樣本）。此外，本階段亦針對車輛使用量、駕駛習慣與用車情境等維度進行交叉相關性矩陣（Correlation Matrix）分析，藉以初步檢視橫向與縱向加速度事件（如急煞車、急轉彎）對實際出險頻率的群體邊際效應。
+
+\subsubsection{階段三：資料前處理與進階特徵工程 (Data Preprocessing \& Advanced Feature Engineering)}
+為配合二元分類演算法的數學收斂要求，本研究首先透過指示函數將 \texttt{NB\_Claim} 轉換為具備精算定義的二元目標變數 \texttt{has\_claim} $\in \{0, 1\}$。針對類別型保險變數（如 \texttt{Insured.sex}、\texttt{Region}、\texttt{Territory}），採用 One-Hot 編碼進行高維空間映射；針對連續型動態暴露量變數（如總駕駛里程、年駕駛里程），則導入穩健縮放（Robust Scaling）或標準化（Standardization）技術，以消除不同物理量綱對梯度下降演算法造成的權重偏誤。此外，針對多閾值的急加速與急煞車欄位，透過特徵聚合（Feature Aggregation）建構多階層操作平穩度指標。
+
+\subsubsection{階段四：監督式分類模型建構與不平衡緩解 (Supervised Classification \& Imbalance Mitigation)}
+鑑於 95.73\% 對比 4.27\% 的極端資料不平衡特性，若直接採用常規的經驗風險最小化（Empirical Risk Minimization）進行訓練，模型將嚴重忽視高風險樣本。為此，本研究在此階段導入雙重策略：
+\begin{itemize}
+    \item \textbf{多演算法並行訓練：} 建構包含廣義線性模型（邏輯迴歸）、整合樹聚類演算法（隨機森林）、極端梯度提升樹（XGBoost）與輕量化梯度提升機（LightGBM）在內的多核分類器群。
+    \item \textbf{代價敏感學習與抽樣優化：} 於演算法損失函數中嵌入權重懲罰因子（Class Weights Ratio $\approx 1:22.4$），或導入 SMOTE-Tomek 混合抽樣技術，實質提升少數類別在特徵空間中的邊界清晰度。
+\end{itemize}
+
+\subsubsection{階段五：非監督式異常偵測與潛在極端行為挖掘 (Unsupervised Anomaly Detection)}
+由於傳統保險標籤僅能記錄「已發生理賠」的事件，無法捕捉「行車極度危險但尚未發生事故」的投保人。為了突破此一監督式學習的盲區，本階段獨立構建非監督式異常偵測支線。本研究選用孤立森林（Isolation Forest）與單類別支持向量機（One-Class SVM）演算法，完全不依賴 \texttt{has\_claim} 標籤，僅依據投保人的急轉彎總次數、急煞車總次數、急加速總次數等高維行為特徵進行異常得分（Anomaly Score）計算。藉此主動挖掘出隱藏在 95.73\% 正常駕駛帳面下的「潛在極端行為者」，實現前瞻性的風險預警。
+
+\subsubsection{階段六：分類門檻動態調整與精算評估指標優化 (Threshold Optimization)}
+傳統分類器預設以 $0.5$ 作為二元判定閾值，這在不平衡車險數據中會導致極高的漏報率（False Negative Rate）。因此，本階段核心實作在於動態優化分類決策門檻（Threshold Tuning）。本研究放棄使用容易受到類別分佈干擾的準確率（Accuracy），全面改採精確度（Precision）、召回率（Recall）、F1-score、受試者工作特徵曲線下面積（ROC-AUC）以及精確度-召回率曲線下面積（PR-AUC）作為綜合精算評估指標。透過最大化 F1-score 或設定特定召回率下限，推導出最佳決策閾值 $t^*$, 以在保險公司核保成本與風險漏報之間取得最優化平衡。
+
+\subsubsection{階段七：雙軌特徵重要性分析與可解釋性 AI (Feature Importance \& XAI)}
+為了使機器學習模型的黑盒子預測結果符合保險精算監管機關的可解釋性（Explainability）要求，本階段導入 SHAP（SHapley Additive exPlanations）博弈論框架與基尼不純度（Gini Impurity）度量法。透過量化傳統靜態特徵（如年齡、信用分數）與 IoT 遠程動態特徵（如尖峰時段行駛佔比、深夜行駛變數）對模型預測梯度的邊際貢獻度，明確勾勒出各核心變數對出險風險預測的統計顯著性，從理論層面實證 Telematics 數據相較於傳統變數能提供更高解析度的個人化風險訊號。
+
+\subsubsection{階段八：UBI 個人化動態保費計算與網頁展示系統實作 (System Deployment)}
+實作流程的最終階段在於將演算法科研成果轉化為可落地的商業系統。本研究結合模型輸出的出險風險機率與非監督式行為風險分數，推導出一套全新的「綜合風險指數（Comprehensive Risk Index）」，並基於此指數設計 UBI 個人化風險動態調整保費定價模型。實務上，本研究利用 Python 網頁開發框架實作專屬的「網頁版互動式風險評估系統」，整合前端視覺化儀表板。系統允許用戶匯入或手動輸入多組範例數據，實時進行網頁版輸出成果展示，清晰呈現「正常駕駛」與「異常駕駛」在動態保費計算機制下的費率差異，為結論提供直觀的系統性佐證。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\linewidth]{圖片/research_flow.png}
+    \caption{研究流程圖}
+    \label{fig:research_flow}
+\end{figure}
+
+圖 \ref{fig:research_flow} 為本研究之實作流程。首先，本研究讀取 Synthetic Driver Telematics Dataset，確認資料筆數、欄位型態與目標變數。接著透過 EDA 探索出險比例、理賠金額分布與主要駕駛行為特徵。完成資料前處理後，分別建立 Logistic Regression、Random Forest 與 Gradient Boosting 模型進行比較，並針對表現較佳之 Random Forest 進行分類門檻調整與特徵重要性分析。最後，將模型預測結果與 PR 百分位數風險分數整合為 UBI 風險評估展示系統。
+
+\subsection{資料前處理}
+
+本研究首先針對原始資料進行結構健壯性檢查，涵蓋資料總筆數、變數資料型態、缺失值（Missing Values）與重複樣本之盤點，以確保資料集在進入機器學習演算法前的可用性與品質。
+
+由於本階段之核心精算目標為「預測觀測期內是否發生出險」，本研究將連續型之原始出險次數欄位 \texttt{NB\_Claim} 透過指示函數轉換為二元目標變數 \texttt{has\_claim}。當 \texttt{NB\_Claim} 大於 0 時，代表該筆資料實質發生出險，標記為 1；若 \texttt{NB\_Claim} 等於 0，則視為絕對安全樣本，標記為 0。
+
+為嚴格防止機器學習模型產生「前瞻性偏誤（Look-ahead Bias）」與「資料洩漏（Data Leakage）」，本研究在特徵矩陣建構時，強制剔除與目標直接相關的結果欄位，包含 \texttt{NB\_Claim}（目標變數來源）與 \texttt{AMT\_Claim}（出險後始產生之理賠金額）。若將此類事後資訊納入訓練特徵，將導致模型在實務預測上失效。
+
+此外，針對傳統保險靜態變數中的類別型特徵（如 \texttt{Insured.sex}、\texttt{Marital}、\texttt{Car.use} 與 \texttt{Region}），為符合基於數學距離運算或梯度下降之演算法需求，本研究採用獨熱編碼（One-hot Encoding）技術，將其轉換為數值型虛擬變數矩陣，以保留類別間的獨立性。
+
+\subsection{特徵工程}
+
+原始 Telematics 數據包含了多種以物理 G 力閾值劃分的細部欄位（如不同級距的急加速、急煞車與轉彎強度）。若直接將高度相關的細部物理特徵投入模型，不僅會引發嚴重的共線性（Multicollinearity）問題，亦會削弱模型預測結果的業務可解釋性。因此，本研究導入特徵聚合（Feature Aggregation）技術，建立高階駕駛行為總指標：
+
+\begin{itemize}
+    \item \texttt{accel\_total}：聚合所有急加速閾值欄位，作為駕駛者整體加速平穩度的宏觀指標。
+    \item \texttt{brake\_total}：聚合所有急煞車閾值欄位，量化駕駛者遭遇突發狀況或跟車過近時的整體煞車風險。
+    \item \texttt{left\_turn\_total}：加總所有左轉橫向加速度欄位，反映左側路權交會時的控制強度。
+    \item \texttt{right\_turn\_total}：加總所有右轉橫向加速度欄位，反映右側駕駛的操控慣性。
+    \item \texttt{turn\_total}：將左轉與右轉指標融合，作為該駕駛者車輛橫向動態不穩定的總體暴露量。
+\end{itemize}
+
+上述特徵工程有效降低了特徵空間的維度，將零散的物聯網微觀訊號轉化為精算領域易於詮釋的動態風險因子，為後續的 EDA 與模型重要性分析提供穩固基礎。
+
+\subsection{模型建立}
+
+本研究將出險預測定義為「不平衡二元分類任務」，並選用三種具備不同數學基礎的經典演算法進行訓練與效能對標：邏輯迴歸（Logistic Regression）、隨機森林（Random Forest）與梯度提升樹（Gradient Boosting）。過去學術界已廣泛證實這些模型在處理 Telematics 車險數據與理賠預測上的穩健性 \cite{maillart2021, usman2024}。
+
+在模型驗證機制上，本研究採用 8:2 的比例進行訓練集與測試集切分。為避免隨機抽樣導致少數出險樣本在測試集中消失，本研究嚴格設定分層抽樣（Stratified Sampling）參數，確保訓練集與測試集的正負樣本先驗機率分佈完全一致，從根本上降低資料傾斜造成的評估偏誤。
+
+\subsubsection{Logistic Regression}
+作為廣義線性模型（GLM）的代表，邏輯迴歸在保險精算實務中具備無可取代的參數可解釋性。本研究將其設為基準模型（Baseline Model），藉以驗證靜態與動態特徵與出險對數機率（Log-odds）之間是否存在顯著的線性關係。
+
+\subsubsection{Random Forest}
+隨機森林是一種基於決策樹群組的集成學習（Ensemble Learning）演算法，具備強大的抗過擬合能力，並能自動捕捉特徵間的非線性交互作用（Non-linear Interactions）。針對極端不平衡資料，本研究於算法內部設定 \texttt{class\_weight = 'balanced'}，藉由反比於樣本頻率的權重懲罰機制，強迫模型在切分節點時更加重視少數出險樣本。
+
+\subsubsection{Gradient Boosting}
+梯度提升樹同屬集成模型，但採取序列化的增強策略，透過不斷擬合前一棵樹的殘差（Residuals）來逼近真實函數。本研究將其納入，旨在觀察提升式學習架構在極端不平衡車險風險預測中，是否能展現出優於並行式集成模型（如隨機森林）的邊界刻畫能力。
+
+\subsection{模型評估指標}
+
+面對高達 95.73\% 正常樣本與 4.27\% 出險樣本的數據集，若單純依賴準確率（Accuracy），模型極易陷入將所有樣本預測為「未出險」的「多數決陷阱（Majority Class Trap）」。因此，本研究捨棄單一維度，建構包含多重觀測角度的模型評估矩陣：
+
+\begin{itemize}
+    \item \textbf{Accuracy（準確率）：} 整體預測正確的樣本比例，於不平衡資料中僅作為基礎參考。
+    \item \textbf{Precision（精確度）：} 模型預測為「高出險風險」的群體中，實際發生出險的純度。
+    \item \textbf{Recall（召回率 / 敏感度）：} 實際「有出險」的高風險駕駛中，成功被模型捕獲的比例。
+    \item \textbf{F1-score：} Precision 與 Recall 的調和平均數（Harmonic Mean），用於衡量預測性能的平衡性。
+    \item \textbf{ROC-AUC：} 受試者工作特徵曲線下面積，衡量分類器在各種閾值下區分正負樣本的總體能力。
+    \item \textbf{PR-AUC：} 精確度-召回率曲線下面積。在極端不平衡場景下，PR-AUC 對於少數類別的辨識能力具有更高的敏感度與指標公信力。
+\end{itemize}
+
+在 UBI 車險的實務情境中，Precision 與 Recall 存在著業務邏輯上的拉扯：若模型側重於保費懲罰與高風險名單剔除，過低的 Precision 會導致錯殺優良駕駛，引發客訴與公平性爭議；若模型側重於早期風險預警與安全防範，則必須追求極大化的 Recall 以避免漏網之魚。因此，本研究之模型決策將以 F1-score 作為核心定錨點，尋求最佳之商業平衡。
+
+\subsection{分類門檻調整}
+
+預設的機器學習分類門檻為 0.5（即預測機率大於等於 0.5 判定為正類）。然而，此絕對預測值在極端不平衡資料中通常會導致預測過於保守，大幅壓低 Recall。
+
+為此，本研究針對表現最穩健的 Random Forest 模型進行決策門檻校準（Decision Threshold Calibration）。透過測試 0.1、0.2、0.3、0.4 等連續切分點，並同步觀測對應的 Precision 與 Recall 變化。最終研究選定在兩者間取得最佳妥協的最佳閾值（Threshold = 0.2），將其作為後續 UBI 動態風險評估系統的基準判斷點。
+
+\subsection{特徵重要性分析}
+
+為揭開黑盒子模型的決策邏輯並滿足精算定價的可解釋性要求，本研究基於 Random Forest 提取基尼不純度減少量（Mean Decrease in Impurity），計算並視覺化各特徵之相對貢獻度 \cite{maillart2021}。
+
+除了單一變數排名外，本研究更進一步將特徵聚合為七大風險群組：行駛時間型態、行駛暴露量、轉彎行為、傳統保險變數、急煞車行為、急加速行為與類別型保險變數。透過計算群組重要性總和，本研究得以宏觀論證 Telematics 動態行為特徵與傳統靜態核保資訊在出險預測上的資訊權重差異。
+
+\subsection{UBI 風險評估展示系統}
+
+為驗證模型之商業落地潛力，本研究利用 Streamlit 框架開發了一套 UBI 互動式動態風險評估系統。系統深度整合了 Random Forest 監督式機率模型與駕駛行為非監督式 PR（Percentile Rank）百分位數，提供包含出險風險機率、PR 行為風險分數、綜合風險指數及試算保費等全方位視覺化儀表板。
+
+系統風險判定邏輯如下：系統接收輸入後，透過模型輸出預測機率，並採用本研究優化後之分類門檻（Threshold = 0.2）進行分類。大於 0.2 即亮起高出險風險預警。同時，系統萃取該駕駛者在急加速、急煞車、轉彎強度、週末行駛與尖峰時段行駛等五個面向的 PR 值（數值越高代表行為越極端），透過多邊形雷達圖具象化其駕駛風格。
+
+為計算最終 UBI 保費，系統設計了「綜合風險指數（Combined Risk Index）」。首先對隨機森林機率進行標準化映射至 100 分制：
+
+\begin{equation}
+Supervised\_Risk = \min \left( \frac{RF\_Prob}{0.2} \times 50,\ 100 \right)
+\end{equation}
+
+接著以監督式模型為核心（權重 70\%），並輔以 PR 行為分數作為次要風險指標（權重 30\%），計算綜合風險：
+
+\begin{equation}
+Combined\_Risk = 0.7 \times Supervised\_Risk + 0.3 \times PR\_Behavior\_Score
+\end{equation}
+
+最終之 UBI 保費定價機制，設定基礎年化保費為 2,000 元。保費依據綜合風險指數距離基準線（50 分）之差額，進行等比例之風險貼水（加費）或風險折價（減費）：
+
+\begin{equation}
+Premium = 2000 + (Combined\_Risk - 50) \times 10
+\end{equation}
+
+本定價公式直觀地展示了 UBI 車險「優良駕駛省保費、高危駕駛負擔高」的核心精神。透過此展示系統，保險業者可清晰檢視 Telematics 變數如何精確引導個人化保費動態調整。
+\newpage
+\section{實證結果與分析}
+
+本章呈現本研究之實證分析結果。首先透過 EDA 探索性資料分析，觀察資料集中出險比例、出險次數、理賠金額、主要連續變數與類別變數之分布情形，以了解資料特性與是否存在類別不平衡問題。接著，比較 Logistic Regression、Random Forest 與 Gradient Boosting 三種分類模型之預測表現，並針對表現較佳的 Random Forest 進行分類門檻調整。最後，透過混淆矩陣、特徵重要性分析與 UBI 風險評估展示系統，說明模型結果如何應用於車險風險分級與保費調整情境。
+
+\subsection{EDA 結果分析}
+
+本節針對資料集進行探索性資料分析，重點包含是否出險比例、出險次數與理賠金額分布、主要變數分布，以及類別型變數與出險率之關係。透過這些分析，可先掌握資料中的不平衡特性、變數分布型態與可能影響出險風險的重要因素，作為後續模型建立與評估的基礎。
+\subsubsection{出險比例分布}
+
+圖 \ref{fig:has_claim_distribution} 顯示本資料集中是否出險之分布情形。由圖可知，未出險樣本占 95.73\%，有出險樣本僅占 4.27\%。此結果顯示本資料具有明顯的類別不平衡問題，亦符合車險資料的常見特性：在觀察期間內，大多數駕駛者或保單並不會發生理賠事件，只有少數樣本會出險。
+
+此分布對後續模型建立具有重要影響。若僅以 Accuracy 作為模型評估標準，模型即使將大多數樣本預測為未出險，也可能得到很高的正確率，但這樣的模型並不一定具有辨識高風險駕駛者的能力。因此，本研究後續不僅觀察 Accuracy，也同時納入 Precision、Recall、F1-score、ROC-AUC 與 PR-AUC，以避免模型評估受到多數類別主導。
+
+從保險公司角度來看，有出險樣本雖然比例較低，但其對風險管理與保費分級具有較高意義。若模型能有效辨識此類少數樣本，便可進一步應用於高風險駕駛篩選、安全提醒與 UBI 保費調整。因此，本研究將是否出險作為主要分類目標，並在後續模型中針對類別不平衡問題進行調整與評估。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\linewidth]{圖片/has_claim.png}
+    \caption{是否出險比例分布}
+    \label{fig:has_claim_distribution}
+\end{figure}
+
+\subsubsection{出險次數與理賠金額分布}
+
+圖 \ref{fig:claim_count_amount_distribution} 呈現出險次數與正理賠金額分布。由圖 \ref{fig:num_claim_distribution} 可知，\texttt{NB\_Claim} 出險次數高度集中於 0，其中未出險樣本占 95.73\%，出險 1 次者占 4.06\%，出險 2 次者占 0.20\%，出險 3 次者僅占 0.01\%。此結果表示重複出險樣本非常稀少，出險事件整體呈現低頻特性。
+
+由於出險次數超過 1 次的樣本比例極低，若直接建立多類別分類模型，可能會受到少數類別樣本不足的限制。因此，本研究將 \texttt{NB\_Claim} 轉換為二元目標變數 \texttt{has\_claim}，也就是將所有 \texttt{NB\_Claim > 0} 的樣本視為有出險。這樣的處理方式可將研究重點放在「是否具有出險風險」上，較符合本研究建立 UBI 風險分級模型的目的。
+
+圖 \ref{fig:log_claim_amount_distribution} 則顯示 \texttt{AMT\_Claim > 0} 樣本之理賠金額對數分布。資料中正理賠金額比例為 3.86\%，略低於有出險樣本比例 4.27\%，表示部分出險紀錄可能未對應到正理賠金額，或其理賠金額為 0。由於理賠金額通常具有右偏特性，本研究使用 \texttt{log1p(AMT\_Claim)} 進行轉換，使分布更容易觀察。
+
+經對數轉換後，正理賠金額主要集中於 \texttt{log1p(AMT\_Claim)} 約 6 至 9 的區間，並呈現近似單峰分布。這表示大多數有理賠金額的樣本集中於中間區間，但仍存在少數較低與較高理賠金額的樣本。此現象反映保險資料常見的低頻與損失金額差異特性，也說明若未來進一步研究，可將問題延伸為兩階段模型：第一階段預測是否出險，第二階段針對有出險樣本預測理賠金額。
+
+綜合上述結果，本資料的出險與理賠分布顯示出明顯的不平衡與低頻特徵。因此，後續模型若要應用於保險風險評估，不能只追求整體正確率，而應重視模型對有出險樣本的辨識能力，以及模型在 Precision 與 Recall 之間的取捨。
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/num_claim.png}
+        \caption{出險次數分布}
+        \label{fig:num_claim_distribution}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/log_claim_amount.png}
+        \caption{正理賠金額對數分布}
+        \label{fig:log_claim_amount_distribution}
+    \end{subfigure}
+
+    \caption{出險次數與理賠金額分布}
+    \label{fig:claim_count_amount_distribution}
+\end{figure}
+
+\subsubsection{主要變數分布}
+
+圖 \ref{fig:main_feature_distribution} 呈現本研究選取之主要變數分布情形，包含行駛暴露量、傳統保險變數、駕駛行為變數與行駛時間型態等面向。這些變數後續皆會作為模型輸入特徵，用於預測駕駛者是否具有較高出險風險。
+
+首先，在行駛暴露量方面，圖 \ref{fig:main_feature_distribution}(a) 與圖 \ref{fig:main_feature_distribution}(b) 分別呈現年行駛里程與總行駛里程分布。年行駛里程主要集中於約 7,000 至 13,000 miles 之間，但仍有少數樣本具有較高年行駛里程；總行駛里程則多集中於較低里程區間，並隨著里程增加而快速下降。此結果表示大多數駕駛者的行駛暴露量相對有限，但少數駕駛者因行駛距離較長，可能暴露於較高道路風險之中。
+
+其次，圖 \ref{fig:main_feature_distribution}(c) 顯示信用分數分布。信用分數屬於傳統保險變數，其分布主要集中於較高分數區間，約落在 750 至 900 之間。此變數可作為傳統車險風險評估中的靜態資訊，並與 Telematics 駕駛行為變數形成對照。後續特徵重要性分析可進一步觀察傳統保險變數與實際駕駛行為變數在模型中的相對影響程度。
+
+在駕駛行為方面，圖 \ref{fig:main_feature_distribution}(d) 顯示急煞車總指標分布。急煞車總指標呈現明顯右偏分布，大多數樣本的急煞車次數或強度集中於較低區間，但少數駕駛者具有較高的急煞車總值。急煞車行為通常可反映跟車距離、駕駛反應與道路情境，因此可作為 Telematics 風險評估中的重要行為指標。
+
+最後，在行駛時間型態方面，圖 \ref{fig:main_feature_distribution}(e) 與圖 \ref{fig:main_feature_distribution}(f) 分別呈現晚尖峰行駛比例與週末行駛比例。晚尖峰行駛比例多集中於約 0.1 至 0.2 之間，代表多數駕駛者有一定比例的晚尖峰行駛；週末行駛比例則主要集中於約 0.2 至 0.3 之間。這些時間型態變數可反映駕駛者是否經常在交通壅塞、通勤尖峰或假日車流較多的時段行駛，對 UBI 風險評估具有參考價值。
+
+整體而言，主要變數分布顯示本資料同時包含傳統保險資訊、行駛暴露量與實際駕駛行為資料。由於多數變數呈現右偏或集中於特定區間，顯示駕駛者之間存在明顯使用型態差異，也支持後續使用機器學習模型進行個別化出險風險預測與 UBI 風險分級。
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/主要變數/annual_miles_drive.png}
+        \caption{年行駛里程}
+        \label{fig:annual_miles_drive}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/主要變數/total_miles_driven.png}
+        \caption{總行駛里程}
+        \label{fig:total_miles_driven}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/主要變數/credit_score.png}
+        \caption{信用分數}
+        \label{fig:credit_score}
+    \end{subfigure}
+
+    \vspace{0.5em}
+
+    \begin{subfigure}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/主要變數/brake_total.png}
+        \caption{急煞車總指標}
+        \label{fig:brake_total}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/主要變數/pct_drive_rush_pm.png}
+        \caption{晚尖峰行駛比例}
+        \label{fig:pct_drive_rush_pm}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/主要變數/pct_drive_wkend.png}
+        \caption{週末行駛比例}
+        \label{fig:pct_drive_wkend}
+    \end{subfigure}
+
+    \caption{主要變數分布圖}
+    \label{fig:main_feature_distribution}
+\end{figure}
+
+\subsubsection{類別變數與出險率分析}
+
+除了連續型變數外，本研究亦觀察類別型保險變數與出險率之間的關係。由於類別變數可反映駕駛者基本屬性、車輛使用目的與保險分類資訊，因此可作為傳統車險風險評估的重要參考。圖 \ref{fig:categorical_claim_rate} 呈現車輛用途與婚姻狀態兩項類別變數之出險率比較。
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/類別變數/claim_rate_car_use.png}
+        \caption{車輛用途與出險率}
+        \label{fig:claim_rate_car_use}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/類別變數/claim_rate_marital.png}
+        \caption{婚姻狀態與出險率}
+        \label{fig:claim_rate_marital}
+    \end{subfigure}
+
+    \caption{類別變數與出險率比較}
+    \label{fig:categorical_claim_rate}
+\end{figure}
+
+由圖 \ref{fig:claim_rate_car_use} 可知，不同車輛用途之出險率存在明顯差異。其中，Commercial 類別的出險率最高，為 6.96\%；其次為 Commute，出險率為 5.07\%；Private 與 Farmer 則分別為 3.34\% 與 1.49\%。此結果顯示車輛用途與出險風險具有一定關聯，商業用途與通勤用途可能因使用頻率較高、行駛時間較長或行駛環境較複雜，而具有較高的出險率。
+
+由圖 \ref{fig:claim_rate_marital} 可知，婚姻狀態亦呈現一定差異。Single 類別的出險率為 4.92\%，高於 Married 類別的 3.99\%。相較於車輛用途，婚姻狀態造成的出險率差異較小，但仍可看出傳統保險變數對風險區分具有一定參考價值。
+
+整體而言，類別型保險變數能提供部分風險區分資訊，尤其車輛用途對出險率的差異較為明顯。不過，僅依賴傳統類別變數仍不足以完整描述駕駛者風險，因此後續模型將進一步結合行駛暴露量、行駛時間型態與 Telematics 駕駛行為變數，以建立更完整的 UBI 出險風險預測模型。
+
+\subsubsection{有出險與未出險樣本比較}
+
+為進一步觀察出險樣本與未出險樣本之差異，本研究比較兩組樣本在主要變數上的平均值。圖 \ref{fig:claim_group_comparison} 呈現總行駛里程、無出險年數、急煞車總指標與轉彎總指標之比較結果。
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/有出險與未出險樣本比較/compare_total_miles.png}
+        \caption{總行駛里程}
+        \label{fig:compare_total_miles}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/有出險與未出險樣本比較/compare_years_noclaims.png}
+        \caption{無出險年數}
+        \label{fig:compare_years_noclaims}
+    \end{subfigure}
+
+    \vspace{0.6em}
+
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/有出險與未出險樣本比較/compare_brake_total.png}
+        \caption{急煞車總指標}
+        \label{fig:compare_brake_total}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{圖片/有出險與未出險樣本比較/compare_turn_total.png}
+        \caption{轉彎總指標}
+        \label{fig:compare_turn_total}
+    \end{subfigure}
+
+    \caption{有出險與未出險樣本之主要特徵平均比較}
+    \label{fig:claim_group_comparison}
+\end{figure}
+
+由圖 \ref{fig:claim_group_comparison}(a) 可知，有出險樣本的平均總行駛里程為 8738.82，高於未出險樣本的 4659.30，增加幅度約為 87.56\%。此結果顯示行駛暴露量可能與出險風險具有明顯關聯，駕駛者行駛距離越長，暴露於道路風險中的時間與機會也越高。
+
+圖 \ref{fig:claim_group_comparison}(b) 顯示，有出險樣本的平均無出險年數為 23.78，低於未出險樣本的 29.07，差異約為 -18.19\%。此結果符合傳統保險風險評估邏輯，過去無出險年數較長的駕駛者，可能具有較穩定的駕駛紀錄與較低的出險風險。
+
+在 Telematics 駕駛行為方面，圖 \ref{fig:claim_group_comparison}(c) 顯示有出險樣本的平均急煞車總指標為 118.13，高於未出險樣本的 97.77，增加幅度約為 20.81\%。急煞車行為可能反映跟車距離不足、駕駛反應較急促或行駛環境較複雜，因此可作為衡量駕駛風險的重要行為特徵。
+
+圖 \ref{fig:claim_group_comparison}(d) 顯示，有出險樣本的平均轉彎總指標為 11913.73，高於未出險樣本的 5005.94，增加幅度約為 137.99\%。此結果表示有出險樣本在轉彎強度相關特徵上具有較高平均值。不過，由於轉彎相關變數本身分布較為右偏，平均值可能受到少數極端樣本影響，因此後續仍需透過模型與特徵重要性分析進一步判斷其整體解釋力。
+
+綜合上述結果，有出險樣本在行駛暴露量與部分 Telematics 駕駛行為指標上明顯高於未出險樣本，而在無出險年數上則較低。此結果支持後續模型同時納入傳統保險變數與實際駕駛行為資料，以進行更完整的 UBI 出險風險預測。
+
+\subsubsection{主要變數相關性分析}
+
+為觀察主要變數之間的線性關係，本研究進一步繪製相關係數熱圖，如圖 \ref{fig:correlation_heatmap} 所示。相關係數圖可協助檢視目標變數與特徵之間的初步關係，並觀察特徵之間是否存在高度相關情形。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\linewidth]{圖片/correlation_heatmap.png}
+    \caption{主要變數相關係數熱圖}
+    \label{fig:correlation_heatmap}
+\end{figure}
+
+由圖 \ref{fig:correlation_heatmap} 可知，\texttt{has\_claim} 與 \texttt{NB\_Claim} 具有高度相關，這是因為本研究的二元目標變數 \texttt{has\_claim} 是由 \texttt{NB\_Claim > 0} 轉換而來。同時，\texttt{NB\_Claim} 與 \texttt{AMT\_Claim} 亦具有明顯相關性，代表出險次數與理賠金額之間存在連動關係。因此，在後續模型建立時，本研究會移除 \texttt{NB\_Claim} 與 \texttt{AMT\_Claim}，以避免資料洩漏。
+
+此外，大多數單一特徵與 \texttt{has\_claim} 的線性相關程度並不高，顯示出險風險可能不是由單一變數直接決定，而是受到行駛暴露量、行駛時間型態、傳統保險變數與 Telematics 駕駛行為等多種因素共同影響。此結果也說明後續使用 Random Forest 等非線性模型具有合理性，因為其能夠捕捉變數之間較複雜的關係與交互作用。
+
+另外，部分同類型變數之間呈現較高相關，例如凌晨時段行駛比例變數 \texttt{Pct.drive.2hrs}、\texttt{Pct.drive.3hrs} 與 \texttt{Pct.drive.4hrs}，以及部分駕駛行為指標之間的相關性。這表示資料中存在若干相似資訊來源，因此後續透過特徵重要性分析，可進一步觀察模型實際較依賴哪些變數進行風險判斷。
+
+\subsection{模型比較結果}
+
+本研究比較 Logistic Regression、Random Forest 與 Gradient Boosting 三種分類模型之表現。由於本資料具有明顯類別不平衡問題，因此除了 Accuracy 之外，也同時觀察 Precision、Recall、F1-score、ROC-AUC 與 PR-AUC。表 \ref{tab:model_comparison} 為三種模型之比較結果。
+
+\begin{table}[H]
+\centering
+\caption{分類模型比較結果}
+\label{tab:model_comparison}
+\begin{tabular}{lrrrrrr}
+\toprule
+模型 & Accuracy & Precision & Recall & F1-score & ROC-AUC & PR-AUC \\
+\midrule
+Logistic Regression & 0.7156 & 0.1002 & 0.7096 & 0.1757 & 0.7839 & 0.1568 \\
+Random Forest & 0.9674 & 0.9631 & 0.2447 & 0.3903 & 0.9333 & 0.6898 \\
+Gradient Boosting & 0.9589 & 0.8605 & 0.0433 & 0.0825 & 0.8216 & 0.2610 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表 \ref{tab:model_comparison} 可知，Random Forest 在 Accuracy、Precision、F1-score、ROC-AUC 與 PR-AUC 上皆為三個模型中表現較佳者。其中，Random Forest 的 Accuracy 為 0.9674，Precision 為 0.9631，ROC-AUC 為 0.9333，PR-AUC 為 0.6898，顯示其在整體分類能力與少數類別排序能力上皆有較佳表現。
+
+Logistic Regression 的 Recall 為 0.7096，高於其他模型，代表其較容易將樣本判定為有出險，因此能捕捉較多實際有出險樣本。然而，其 Precision 僅為 0.1002，表示模型預測為有出險的樣本中，實際有出險的比例偏低，可能產生較多誤報。對保險風險分級而言，若誤將低風險駕駛判定為高風險，可能造成保費調整不公平，因此 Precision 過低並不理想。
+
+Gradient Boosting 的 Accuracy 為 0.9589，Precision 為 0.8605，但 Recall 僅為 0.0433，表示該模型雖然在預測為有出險時相對準確，但漏掉大多數實際有出險樣本。此結果顯示 Gradient Boosting 在目前設定下對少數出險類別過於保守。
+
+整體而言，Random Forest 在 Precision、F1-score、ROC-AUC 與 PR-AUC 上表現較佳，較能兼顧分類準確性與少數出險樣本的辨識能力。因此，本研究後續選擇 Random Forest 作為主要模型，並進一步進行分類門檻調整，以改善 Recall 與 F1-score 表現。
+
+\subsection{Random Forest 分類門檻調整}
+
+由於 Random Forest 在預設分類門檻 0.5 下 Recall 較低，代表模型雖然對預測為有出險的樣本較準確，但仍會漏掉部分實際有出險樣本。因此，本研究進一步測試不同分類門檻，包含 0.1、0.2、0.3、0.4 與 0.5，並比較各門檻下之 Accuracy、Precision、Recall 與 F1-score。表 \ref{tab:rf_threshold_comparison} 為 Random Forest 不同分類門檻之比較結果。
+
+\begin{table}[H]
+\centering
+\caption{Random Forest 不同分類門檻比較}
+\label{tab:rf_threshold_comparison}
+\begin{tabular}{rrrrrrr}
+\toprule
+Threshold & Accuracy & Precision & Recall & F1-score & ROC-AUC & PR-AUC \\
+\midrule
+0.1 & 0.9397 & 0.3928 & 0.7553 & 0.5168 & 0.9333 & 0.6898 \\
+0.2 & 0.9742 & 0.7296 & 0.6288 & 0.6755 & 0.9333 & 0.6898 \\
+0.3 & 0.9752 & 0.8563 & 0.5023 & 0.6332 & 0.9333 & 0.6898 \\
+0.4 & 0.9710 & 0.9099 & 0.3548 & 0.5105 & 0.9333 & 0.6898 \\
+0.5 & 0.9676 & 0.9640 & 0.2506 & 0.3978 & 0.9333 & 0.6898 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+由表 \ref{tab:rf_threshold_comparison} 可知，當分類門檻由 0.5 降低至 0.2 時，Recall 由 0.2506 提升至 0.6288，表示模型能辨識出更多實際有出險樣本；同時 Precision 仍維持在 0.7296，代表誤報情形仍在可接受範圍內。相較之下，threshold = 0.1 雖然 Recall 較高，達 0.7553，但 Precision 降至 0.3928，表示模型會產生較多誤報。threshold = 0.3 雖然 Precision 較高，但 Recall 降至 0.5023，對有出險樣本的捕捉能力較弱。
+
+綜合 Precision、Recall 與 F1-score 來看，threshold = 0.2 的 F1-score 為 0.6755，為所有門檻中最高，且能在誤報與漏報之間取得較佳平衡。因此，本研究選擇 Random Forest 並設定 threshold = 0.2 作為後續 UBI 風險評估展示系統之主要監督式模型設定。
+
+\subsection{Random Forest threshold = 0.2 混淆矩陣分析}
+
+為進一步觀察最終模型在不同類別上的分類效果，本研究針對 Random Forest threshold = 0.2 之結果建立分類報告與混淆矩陣。表 \ref{tab:rf_threshold_02_report} 為調整後模型之分類報告。
+
+\begin{table}[H]
+\centering
+\caption{Random Forest threshold = 0.2 分類報告}
+\label{tab:rf_threshold_02_report}
+\begin{tabular}{lrrrr}
+\toprule
+類別 & Precision & Recall & F1-score & Support \\
+\midrule
+No Claim & 0.98 & 0.99 & 0.99 & 19146 \\
+Has Claim & 0.73 & 0.63 & 0.68 & 854 \\
+\midrule
+Accuracy & \multicolumn{3}{c}{0.97} & 20000 \\
+Macro avg & 0.86 & 0.81 & 0.83 & 20000 \\
+Weighted avg & 0.97 & 0.97 & 0.97 & 20000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\linewidth]{圖片/rf_threshold_02_confusion_matrix.png}
+    \caption{Random Forest threshold = 0.2 混淆矩陣}
+    \label{fig:rf_threshold_02_cm}
+\end{figure}
+
+由圖 \ref{fig:rf_threshold_02_cm} 可知，在 20,000 筆測試資料中，實際未出險且預測為未出險者為 18,947 筆，實際未出險但被預測為有出險者為 199 筆；實際有出險但被預測為未出險者為 317 筆，實際有出險且成功預測為有出險者為 537 筆。
+
+從 Has Claim 類別來看，模型成功辨識 537 筆實際有出險樣本，Recall 為 0.63，代表約 63\% 的出險樣本能被模型捕捉；Precision 為 0.73，表示被模型判定為有出險風險的樣本中，約 73\% 確實為有出險樣本。相較於預設 threshold = 0.5，調整後模型能明顯提升對出險樣本的辨識能力。
+
+在保險應用情境中，此結果表示模型可用於輔助辨識較高風險駕駛者，作為 UBI 風險分級、安全駕駛提醒或後續風險審查之依據。不過，模型仍存在 317 筆漏判案例與 199 筆誤判案例，因此實際應用時不宜作為唯一決策依據，而應搭配更多風險管理規則與業務判斷。
+
+\subsection{特徵重要性分析}
+
+為了解 Random Forest 模型判斷出險風險時主要依賴哪些變數，本研究進一步分析模型之特徵重要性。圖 \ref{fig:rf_top20_feature_importance} 呈現 Random Forest 前 20 個重要特徵之排序，數值表示該特徵在模型中的相對重要性比例。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\linewidth]{圖片/特徵重要性/rf_top20_feature_importance_percent.png}
+    \caption{Random Forest 前 20 個重要特徵}
+    \label{fig:rf_top20_feature_importance}
+\end{figure}
+
+由圖 \ref{fig:rf_top20_feature_importance} 可知，模型最重要的特徵為 \texttt{Total.miles.driven}，其重要性為 10.11\%，其次為 \texttt{Annual.pct.driven}，重要性為 7.81\%。這表示行駛暴露量是模型判斷出險風險的重要依據，駕駛者行駛距離與車輛使用程度越高，暴露於道路風險的機會也可能越高。
+
+除了行駛暴露量外，\texttt{Duration}、\texttt{Credit.score}、\texttt{Car.age} 等傳統保險變數也出現在前 20 個重要特徵中，代表傳統保險資訊仍具有一定解釋力。此外，\texttt{Pct.drive.2hrs}、\texttt{Pct.drive.thr}、\texttt{Pct.drive.rush am}、\texttt{Pct.drive.rush pm} 等行駛時間型態變數亦具有一定重要性，表示模型不僅考量駕駛者開車多少，也會考量其在何種時段行駛。
+
+在 Telematics 駕駛行為方面，\texttt{brake\_total} 與 \texttt{Brake.06miles} 進入前 20 名，顯示急煞車相關行為對出險風險預測具有一定貢獻。整體而言，模型並非只依賴單一變數，而是同時結合行駛暴露量、行駛時間型態、傳統保險變數與駕駛行為變數進行判斷。
+
+為了進一步觀察不同類型特徵的整體貢獻，本研究將特徵依性質分為行駛時間型態、行駛暴露量、轉彎行為、傳統保險變數、急煞車行為、急加速行為與類別型保險變數等群組，並計算各群組的重要性總和。表 \ref{tab:feature_group_importance} 為各類特徵重要性彙整結果。
+
+\begin{table}[H]
+\centering
+\caption{各類特徵重要性總和}
+\label{tab:feature_group_importance}
+\begin{tabular}{llr}
+\toprule
+Feature Group & 中文類別 & 重要性比例 \\
+\midrule
+Driving Time Pattern & 行駛時間型態 & 29.65\% \\
+Mileage / Exposure & 行駛暴露量 & 21.74\% \\
+Turning Behavior & 轉彎行為 & 19.49\% \\
+Traditional Insurance & 傳統保險變數 & 12.66\% \\
+Braking Behavior & 急煞車行為 & 8.02\% \\
+Acceleration Behavior & 急加速行為 & 5.40\% \\
+Categorical Insurance & 類別型保險變數 & 3.04\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\linewidth]{圖片/特徵重要性/feature_group_importance_percent.png}
+    \caption{各類特徵重要性長條圖}
+    \label{fig:feature_group_importance}
+\end{figure}
+
+由表 \ref{tab:feature_group_importance} 與圖 \ref{fig:feature_group_importance} 可知，行駛時間型態為整體重要性最高的特徵群組，重要性比例為 29.65\%。這表示駕駛者在不同時段、星期與尖峰時間的行駛型態，對模型判斷出險風險具有重要影響。其次為行駛暴露量，重要性為 21.74\%，顯示車輛使用程度與行駛距離仍是出險風險的重要來源。
+
+轉彎行為的重要性為 19.49\%，排名第三，代表 Telematics 駕駛行為資料能提供傳統保險變數之外的風險訊號。傳統保險變數的重要性為 12.66\%，雖然低於行駛時間型態與行駛暴露量，但仍具有一定解釋能力。急煞車行為與急加速行為的重要性分別為 8.02\% 與 5.40\%，表示激烈駕駛行為亦會被模型納入風險判斷。
+
+整體而言，特徵重要性結果顯示，模型最主要依賴行駛時間型態、行駛暴露量與 Telematics 駕駛行為變數，而非僅依靠傳統保險變數。此結果支持 UBI 車險的核心概念，也就是透過實際駕駛行為與使用情境進行更個人化的風險評估與保費分級。
+
+\subsection{UBI 風險評估展示系統結果}
+
+本節呈現 Streamlit 互動式展示系統之操作結果。為說明模型於不同風險程度駕駛者上的輸出差異，本研究選取一筆低風險案例與一筆高風險案例進行比較。圖 \ref{fig:streamlit_demo} 分別呈現低風險與高風險駕駛者之系統輸出結果。
+
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}[t]{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{UBI 風險評估/streamlit_low_risk_demo.png}
+        \caption{低風險駕駛案例}
+        \label{fig:streamlit_low_risk}
+    \end{subfigure}
+
+    \vspace{1em}
+
+    \begin{subfigure}[t]{0.95\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{UBI 風險評估/streamlit_high_risk_demo.png}
+        \caption{高風險駕駛案例}
+        \label{fig:streamlit_high_risk}
+    \end{subfigure}
+
+    \caption{UBI 風險評估展示系統案例}
+    \label{fig:streamlit_demo}
+\end{figure}
+
+圖 \ref{fig:streamlit_low_risk} 為低風險案例。該駕駛資料 ID 為 6668，Random Forest 預測出險風險機率為 0.500\%，低於分類門檻 0.2，因此監督式模型判定為一般風險。雖然其 PR 行為風險分數為 61.3，表示部分駕駛行為相對全體樣本仍有一定風險程度，但由於模型預測出險機率偏低，綜合風險指數為 21.0，最終整體風險等級判定為低風險駕駛。對應之 UBI 風險調整試算保費為 1,710 元，較基礎保費減少 289 元。
+
+圖 \ref{fig:streamlit_high_risk} 為高風險案例。該駕駛資料 ID 為 1，Random Forest 預測出險風險機率為 58.000\%，明顯高於分類門檻 0.2，因此監督式模型判定為高出險風險。其 PR 行為風險分數為 59.4，綜合風險指數則達 87.8，最終整體風險等級判定為高風險駕駛。對應之 UBI 風險調整試算保費為 2,378 元，較基礎保費增加 378 元。
+
+比較兩個案例可以發現，即使兩者的 PR 行為風險分數接近，最終風險等級仍可能不同，主要原因在於 Random Forest 出險風險機率於綜合風險指數中具有較高權重。低風險案例雖然部分駕駛行為 PR 值偏高，但模型根據完整特徵組合判斷其出險機率較低，因此保費下調；高風險案例則因模型預測出險風險顯著高於門檻，使綜合風險指數上升，進而導致保費上調。
+
+整體而言，UBI 風險評估展示系統將模型預測結果轉換為較直觀的風險等級與保費調整結果，使使用者能理解不同駕駛資料在風險分級上的差異。此系統亦呈現 Telematics 資料與機器學習模型在車險風險管理上的應用方式，可作為後續 UBI 保費分級、安全駕駛提醒與風險審查之參考。
+
+\newpage
+
+\section{潛在極端行為分析與風險控管策略}
+
+在我們建立 UBI 個人化風險動態調整與異常偵測系統後，本章節將特別針對「潛在極端行為」（Potential Extreme Behaviors）進行深入探討。從保險公司的角度而言，這類行為是隱藏在整體保險組合中最大的未爆彈，也是傳統車險定價模型最難以捕捉的盲區。
+
+\subsection{潛在極端行為的定義與識別特徵}
+
+過去我們依賴「靜態特徵」，例如被保險人年齡、車齡、信用分數以及無出險年數來評估風險。然而，這種事後諸葛的靜態指標無法真實反映駕駛人當下的狀態。在我們的資料集中可以觀察到，高達 95.73\% 的駕駛人出險次數為零。這並不代表他們全都是安全駕駛，其中必然隱藏了具備「潛在極端行為」的高風險客群。
+
+透過車載裝置所蒐集到的動態數據，我們現在得以重新定義並識別極端行為。這類行為通常表現為以下幾種「駕駛習慣」與「用車情境」的極端交集：
+\begin{itemize}
+    \item \textbf{極端駕駛習慣：} 數據顯示異常高頻率的急轉彎總次數、急煞車總次數以及急加速總次數。這些物理慣性數據的劇烈波動，往往暗示著駕駛人情緒控管不佳或防禦性駕駛觀念薄弱。
+    \item \textbf{高風險用車情境：} 結合時間維度，若上述極端駕駛習慣頻繁發生在週末駕駛佔比高、或者上午與下午尖峰駕駛佔比高的時段，其肇事機率將呈指數型上升。
+\end{itemize}
+
+\subsection{極端行為對保險營運的潛在威脅}
+
+潛在極端駕駛可能在過去幾年都保持「無出險」的乾淨紀錄，導致他們在傳統模型中享有低廉的保費。然而，一旦這類極端駕駛發生事故，往往是伴隨著嚴重傷亡與車輛全毀的重大理賠案件（Severity Claims）。
+這種保費收入與潛在理賠支出極度不對等的情況，會嚴重侵蝕保險公司的獲利基礎。若我們無法在「數據異常」與「駕駛異常」發生初期就將其與「正常駕駛」區分開來，整體車險資金池的健康度將面臨嚴峻挑戰。
+
+\subsection{基於 UBI 模型的預防與動態調整機制}
+
+為了應對這些潛在的極端行為，我們的 UBI 模型設計不僅僅是為了事後的「保費計算」，更是為了事前的「風險預測與防範」。具體策略如下：
+
+\begin{enumerate}
+    \item \textbf{非監督式異常偵測的應用：} 透過前述章節提及的異常偵測技術，系統能夠在龐大的正常駕駛數據中，自動標記出行為軌跡偏離常態的群體，抓出潛在極端行為。
+    \item \textbf{即時風險警告與干預：} 當系統偵測到保戶在短期內急加速或急煞車次數激增，保險公司可透過 APP 發送安全駕駛提醒，這是一種主動降低理賠發生率的干預手段。
+    \item \textbf{動態保費懲罰機制：} 針對持續展現潛在極端行為且未見改善的保戶，系統將啟動動態風險調整機制，於下一個計費週期顯著提高其保費。這不僅落實了「使用者付費、高風險高保費」的公平原則，更能有效逼退不良承保標的，優化保險公司的業務品質。
+\end{enumerate}
+
+總結來說，能夠精準識別並定價「潛在極端行為」，是本 UBI 系統最核心的商業價值所在，它使我們從被動的理賠支付者，轉型為主動的風險管理者。
+
+\subsection{異常行為的商業標籤化與實務應用}
+
+為了解決潛在極端行為帶來的隱性風險，我們的 UBI 模型不僅僅停留在異常分數的計算，而是進一步將這些異常數據轉化為具備商業價值的「駕駛標籤（Driver Profile）」。透過交叉比對動態保費、風險分數、急加速頻率與總里程數，我們能夠精準描繪出異常駕駛的樣貌，並針對不同族群制定差異化的核保與定價策略。
+
+以下表格展示了我們透過模型所識別出的四大異常客群分析：
+
+\begin{table}[htbp]
+\centering
+\caption{異常駕駛商業標籤與風險特徵分析}
+\renewcommand{\arraystretch}{1.5} % 增加行高讓表格更好閱讀
+\resizebox{\textwidth}{!}{ % 自動縮放以適應頁面寬度
+\begin{tabular}{|l|c|c|c|c|c|}
+\hline
+\textbf{駕駛商業標籤 (Driver Profile)} & \textbf{人數} & \textbf{平均風險分數} & \textbf{本期動態保費} & \textbf{年平均急加速} & \textbf{年平均總里程} \\
+ & & \textbf{(0-100)} & \textbf{(NT\$)} & \textbf{(次數)} & \textbf{(英里)} \\ \hline
+\textbf{[未分類異常]} 需人工核保介入 & 1,833 & 57.9 & \$ 2,226 & 115.5 & 16,677.00 \\ \hline
+\textbf{[假自用真營業]} 潛在外送員/物流車 & 321 & 61.3 & \$ 2,590 & 83.7 & 19,490.20 \\ \hline
+\textbf{[高頻肇事風險]} 碰瓷/潛在詐保 & 1,084 & 62.4 & \$ 2,900 & 142.6 & 2,913.70 \\ \hline
+ \textbf{[極端危險駕駛]} 飆車族/改裝車 & 1,762 & 71.4 & \$ 5,204 & 345.5 & 1,026.20 \\ \hline
+\end{tabular}
+}
+\end{table}
+
+\subsection{四大異常客群的營運洞察}
+
+從上述表格中，我們可以提煉出幾個對保險營運至關重要的洞察，並針對性地進行風險防堵：
+
+\begin{itemize}
+    \item \textbf{[假自用真營業] 潛在外送員/物流車：} 
+    這類族群的年平均總里程高達 19,490 英里，遠超一般自用車水準。他們利用自用車費率投保，卻從事高風險的商業行為，這會導致嚴重的保費漏損（Premium Leakage）。透過 UBI 數據的精準抓取，我們可以強制要求其批改為營業用車費率，或在理賠時依條款進行拒賠。
+    
+    \item \textbf{[高頻肇事風險] 碰瓷/潛在詐保：} 
+    此客群的年平均總里程僅 2,913 英里，卻有著高達 142.6 次的急加速。這種「低里程、高極端操作」的特徵極不尋常，高度吻合蓄意製造假車禍的詐保行為模式。系統將自動對此類保單進行高風險標記，理賠調查員在處理其案件時需啟動更嚴格的防詐欺審查機制。
+    
+    \item \textbf{[極端危險駕駛] 飆車族/改裝車：} 
+    這是風險分數（71.4）與本期動態保費（\$5,204）最高的族群。其年平均急加速次數高達驚人的 345.5 次，但行駛里程極短（1,026.20 英里），明顯屬於偶發性的激烈操駕。對於這類帶來極高重大理賠風險的客群，模型會給予嚴厲的保費懲罰，從定價端迫使這類劣質保戶自然流失。
+    
+    \item \textbf{[未分類異常] 需人工核保介入：} 
+    對於具備異常數據但行為模式尚未能明確歸類的 1,833 名保戶，系統會將其轉交由核保人員進行人工檢視。這種人機協作的模式，不僅能確保決策的準確性，也能將這些新興的異常樣本持續回饋給模型，作為未來演算法迭代的學習基礎。
+\end{itemize}
+
+% =====================================================
+% 5. 結論與建議
+% =====================================================
+\newpage\section{專案總結與未來展望}
+
+\subsection{系統建置成果總結}
+
+本專案以合成車聯網駕駛數據（Synthetic Driver Telematics Dataset）為基礎，成功將傳統車險的靜態核保變數與 Telematics 動態駕駛行為融合，開發出一套具備高度商業應用價值的 UBI 車險風險預測與動態定價系統。整體專案涵蓋了從大數據清理、特徵工程、機器學習模型訓練，到最終建置 Streamlit 互動式視覺化平台的完整端到端（End-to-End）流程。
+
+在技術與模型表現上，我們取得了以下關鍵成果：
+\begin{itemize}
+    \item \textbf{精準克服極端不平衡數據：} 針對車險市場中高達 95.73\% 未出險與僅 4.27\% 出險的極端不平衡特性，我們捨棄了容易產生誤導的 Accuracy 指標，改以精準度（Precision）、召回率（Recall）及 PR-AUC 作為核心評估標準，確保系統不會漏判潛在的高風險駕駛。
+    \item \textbf{演算法決策與優化：} 經交叉比對後，Random Forest 模型展現出最優異的表現（ROC-AUC 達 0.9333，PR-AUC 達 0.6898）。透過將分類門檻（Threshold）動態調整至 0.2，我們成功在「避免錯殺優良客戶（誤報）」與「防堵高風險理賠（漏報）」之間找到最佳的商業平衡點。
+    \item \textbf{重新定義風險因子：} 特徵重要性分析證實，決定理賠風險的核心不再僅是年齡或車齡，而是「行駛時間型態（29.65\%）」、「行駛暴露量（21.74\%）」與「極端轉彎行為（19.49\%）」。這為保險公司從「概括定價」走向「精準定價」提供了堅實的數據支撐。
+\end{itemize}
+
+\subsection{商業價值與營運效益}
+
+這套 UBI 系統的建置，對保險公司的未來營運具有三大戰略意義：
+\begin{enumerate}
+    \item \textbf{定價優勢與風險篩選：} 系統能有效識別出傳統靜態模型無法抓出的「高風險/低保費」客群。藉由動態保費調整機制，我們能透過價格槓桿逼退劣質承保標的，並給予優良駕駛保費折扣，進而優化整體保險資金池的健康度。
+    \item \textbf{從「事後理賠」轉向「事前防範」：} 透過展現在 Streamlit 上的風險雷達圖與綜合風險指數，保險公司可針對頻繁急煞車或集中於尖峰時段行駛的保戶，發送專屬的安全駕駛提醒，主動降低事故發生率與整體損失率（Loss Ratio）。
+    \item \textbf{提升客戶信任與互動留存：} 透過視覺化的駕駛行為洞察報告，保費的漲跌不再是難以理解的精算黑箱。透明的計價機制能賦能保戶改善駕駛習慣，同時增強優良客戶對品牌的黏著度。
+\end{enumerate}
+
+\subsection{系統導入挑戰與配套措施}
+
+儘管本系統已具備概念驗證（POC）的完整性，但在實際導入商業運轉前，仍需克服以下挑戰並搭配相應配套：
+\begin{itemize}
+    \item \textbf{理賠嚴重度（Severity）的整合：} 目前模型主要預測「出險機率（Frequency）」。在實務精算定價上，我們需進一步導入理賠金額數據，將模型升級為「頻率 $\times$ 嚴重度」的純保費（Pure Premium）計算架構。
+    \item \textbf{精算合規與報價對接：} 目前的 UBI 試算保費屬於示範性質，未來正式上線前，其動態權重與費率表必須與內部精算部對接，並符合金管會保險局的監理規範。
+    \item \textbf{真實數據的在地化調校：} 本研究基於合成數據開發，未來需介接本公司真實的車機或手機 APP Telematics 數據進行模型微調（Fine-tuning），以確保系統適應本土的道路情境與駕駛文化。
+\end{itemize}
+
+\subsection{未來產品發展藍圖}
+
+放眼未來，我們規劃了三個階段的技術升級藍圖，以持續保持市場領先地位：
+\begin{enumerate}
+    \item \textbf{導入 SHAP 技術強化模型解釋性：} Random Forest 雖預測力強但具有黑箱特性。未來將整合 SHAP (SHapley Additive exPlanations) 演算法，精確量化每項行為特徵對保費增減的具體金額。這不僅能大幅減少客訴，更能為第一線客服與核保人員提供強而有力的說理工具。
+    \item \textbf{擴大非監督式異常偵測的應用場景：} 延續本研究的異常偵測邏輯（如 Isolation Forest），我們將進一步建立「防詐欺（Fraud Detection）」與「假自用真營業」的自動攔截網，將模型應用從定價端延伸至理賠調查端。
+    \item \textbf{跨業態數據生態系融合：} 未來可考慮將車聯網數據與智慧城市交通資訊（如易肇事路段、即時天氣）結合，發展出更加動態的「基於情境之車險（Context-Based Insurance）」，開創全新的保險科技（InsurTech）商業模式。
+\end{enumerate}
+
+\newpage
+\section{參考文獻}
+
+\begin{thebibliography}{99}
+
+\bibitem{so2021}
+So, B., Boucher, J.-P., \& Valdez, E. A. (2021).
+Synthetic Dataset Generation of Driver Telematics.
+\textit{Risks, 9}(4), 58.
+
+\bibitem{guillen2019}
+Guillén, M., Nielsen, J. P., Ayuso, M., \& Pérez-Marín, A. M. (2019).
+The use of telematics devices to improve automobile insurance rates.
+\textit{Risk Analysis, 39}(3), 662--672.
+
+\bibitem{usman2024}
+Usman, F., Kuring, P., Antonio, K., \& Verbelen, R. (2024).
+Claim Prediction and Premium Pricing for Telematics Auto Insurance.
+\textit{Risks, 12}(9), 137.
+
+\bibitem{maillart2021}
+Maillart, T. (2021).
+Toward an explainable machine learning model for claim frequency:
+A use case in car insurance pricing with telematics data.
+
+\bibitem{corradin2022}
+Corradin, A., Denuit, M., \& Truong, T. (2022).
+Joint modeling of claim frequencies and behavioral signals in motor insurance.
+\textit{ASTIN Bulletin: The Journal of the IAA}.
+
+\bibitem{korishchenko2019}
+Korishchenko, K., Stankevich, I., Pilnik, N., \& Petrova, D. (2019).
+Usage-Based Vehicle Insurance: Driving Style Factors of Accident Probability and Severity.
+
+\bibitem{xie2024}
+Xie, S., et al. (2024).
+Analyzing the Influence of Telematics-Based Pricing Variables on Auto Insurance Risk.
+\textit{Mathematics, 12}(19), 3150.
+
+\end{thebibliography}
+
+% =====================================================
+% 附錄
+% =====================================================
+\newpage
+\appendix
+
+\phantomsection
+\section*{附錄}
+\addcontentsline{toc}{section}{附錄}
+
+\vspace{1em}
+
+\section{完整欄位中英文對照表}
+\label{app:variable_full_table}
+
+\backtotext{sec:variable_description}{返回第 2.2 節：資料欄位說明}
+
+\begin{longtable}{p{4cm} p{3.2cm} p{6.5cm}}
+\caption{完整欄位中英文對照表} \\
+\toprule
+原始欄位名稱 & 中文名稱 & 說明 \\
+\midrule
+\endfirsthead
+
+\toprule
+原始欄位名稱 & 中文名稱 & 說明 \\
+\midrule
+\endhead
+
+\bottomrule
+\endfoot
+
+Duration & 觀察期間 & 保單或駕駛資料的觀察期間長度。 \\
+Insured.age & 被保險人年齡 & 駕駛者或被保險人的年齡。 \\
+Insured.sex & 被保險人性別 & 駕駛者或被保險人的性別。 \\
+Car.age & 車齡 & 車輛使用年數。 \\
+Marital & 婚姻狀態 & 被保險人的婚姻狀態。 \\
+Car.use & 車輛用途 & 車輛使用目的，例如私人用途或商業用途。 \\
+Credit.score & 信用分數 & 被保險人的信用評分。 \\
+Region & 區域 & 被保險人或車輛所屬地區。 \\
+Annual.miles.drive & 年行駛里程 & 年度預估或紀錄的行駛里程。 \\
+Years.noclaims & 無出險年數 & 過去未發生出險的年數。 \\
+Territory & 保險區域代碼 & 保險公司定義之地區或風險區域代碼。 \\
+
+Annual.pct.driven & 年行駛比例 & 實際行駛程度或年度行駛比例。 \\
+Total.miles.driven & 總行駛里程 & 觀察期間內累積的總行駛里程。 \\
+
+Pct.drive.mon & 週一行駛比例 & 週一行駛占總行駛時間或里程的比例。 \\
+Pct.drive.tue & 週二行駛比例 & 週二行駛占總行駛時間或里程的比例。 \\
+Pct.drive.wed & 週三行駛比例 & 週三行駛占總行駛時間或里程的比例。 \\
+Pct.drive.thr & 週四行駛比例 & 週四行駛占總行駛時間或里程的比例。 \\
+Pct.drive.fri & 週五行駛比例 & 週五行駛占總行駛時間或里程的比例。 \\
+Pct.drive.sat & 週六行駛比例 & 週六行駛占總行駛時間或里程的比例。 \\
+Pct.drive.sun & 週日行駛比例 & 週日行駛占總行駛時間或里程的比例。 \\
+Pct.drive.2hrs & 凌晨 2 點時段行駛比例 & 凌晨 2 點附近時段之行駛比例。 \\
+Pct.drive.3hrs & 凌晨 3 點時段行駛比例 & 凌晨 3 點附近時段之行駛比例。 \\
+Pct.drive.4hrs & 凌晨 4 點時段行駛比例 & 凌晨 4 點附近時段之行駛比例。 \\
+Pct.drive.wkday & 平日行駛比例 & 平日行駛占總行駛時間或里程的比例。 \\
+Pct.drive.wkend & 週末行駛比例 & 週末行駛占總行駛時間或里程的比例。 \\
+Pct.drive.rush am & 早尖峰行駛比例 & 早上尖峰時段行駛比例。 \\
+Pct.drive.rush pm & 晚尖峰行駛比例 & 晚上尖峰時段行駛比例。 \\
+Avgdays.week & 每週平均行駛天數 & 平均每週有開車的天數。 \\
+
+Accel.06miles & 急加速指標 06 & 特定門檻下之急加速行為次數或強度。 \\
+Accel.08miles & 急加速指標 08 & 特定門檻下之急加速行為次數或強度。 \\
+Accel.09miles & 急加速指標 09 & 特定門檻下之急加速行為次數或強度。 \\
+Accel.11miles & 急加速指標 11 & 特定門檻下之急加速行為次數或強度。 \\
+Accel.12miles & 急加速指標 12 & 特定門檻下之急加速行為次數或強度。 \\
+Accel.14miles & 急加速指標 14 & 特定門檻下之急加速行為次數或強度。 \\
+
+Brake.06miles & 急煞車指標 06 & 特定門檻下之急煞車行為次數或強度。 \\
+Brake.08miles & 急煞車指標 08 & 特定門檻下之急煞車行為次數或強度。 \\
+Brake.09miles & 急煞車指標 09 & 特定門檻下之急煞車行為次數或強度。 \\
+Brake.11miles & 急煞車指標 11 & 特定門檻下之急煞車行為次數或強度。 \\
+Brake.12miles & 急煞車指標 12 & 特定門檻下之急煞車行為次數或強度。 \\
+Brake.14miles & 急煞車指標 14 & 特定門檻下之急煞車行為次數或強度。 \\
+
+Left.turn.intensity08 & 左轉強度 08 & 特定強度門檻下之左轉行為指標。 \\
+Left.turn.intensity09 & 左轉強度 09 & 特定強度門檻下之左轉行為指標。 \\
+Left.turn.intensity10 & 左轉強度 10 & 特定強度門檻下之左轉行為指標。 \\
+Left.turn.intensity11 & 左轉強度 11 & 特定強度門檻下之左轉行為指標。 \\
+Left.turn.intensity12 & 左轉強度 12 & 特定強度門檻下之左轉行為指標。 \\
+
+Right.turn.intensity08 & 右轉強度 08 & 特定強度門檻下之右轉行為指標。 \\
+Right.turn.intensity09 & 右轉強度 09 & 特定強度門檻下之右轉行為指標。 \\
+Right.turn.intensity10 & 右轉強度 10 & 特定強度門檻下之右轉行為指標。 \\
+Right.turn.intensity11 & 右轉強度 11 & 特定強度門檻下之右轉行為指標。 \\
+Right.turn.intensity12 & 右轉強度 12 & 特定強度門檻下之右轉行為指標。 \\
+
+NB\_Claim & 出險次數 & 觀察期間內發生的理賠或出險次數。 \\
+AMT\_Claim & 理賠金額 & 觀察期間內累積理賠金額。 \\
+
+\end{longtable}
+
+\end{document}
