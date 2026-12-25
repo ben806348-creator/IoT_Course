@@ -1,8 +1,8 @@
-# HW2｜Chicago 共享單車需求分析
+# Case 2｜Chicago 共享單車需求分析
 
-物聯網與大數據策略課程作業 2。分析芝加哥 Divvy 共享單車的借還車紀錄，對站點做分群，並預測各站點的淨需求。
+物聯網與大數據策略課程 Case 2。分析芝加哥 Divvy 共享單車的借還車紀錄，對站點做分群，並預測各站點的淨需求。
 
-**網頁報告**：https://ben806348-creator.github.io/bicycle_sharing/
+**網頁報告**：https://ben806348-creator.github.io/Case2_Bicycle_Sharing/
 
 ## 檔案
 
@@ -18,4 +18,4 @@
 
 - Kaggle：Chicago Divvy Bicycle Sharing Data — https://www.kaggle.com/datasets/yingwurenjian/chicago-divvy-bicycle-sharing-data
 
-原始資料 `data.csv` 約 2GB，超過 GitHub 單檔上限，壓縮後放在 Releases：https://github.com/ben806348-creator/bicycle_sharing/releases/tag/data-v1 （下載 `sharingbike_data.zip` 解壓到 repo 根目錄）
+原始資料 `data.csv` 約 2GB，超過 GitHub 單檔上限，壓縮後放在 Releases：https://github.com/ben806348-creator/Case2_Bicycle_Sharing/releases/tag/data-v1 （下載 `sharingbike_data.zip` 解壓到 repo 根目錄）
