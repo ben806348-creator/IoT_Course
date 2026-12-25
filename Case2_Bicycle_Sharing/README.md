@@ -18,4 +18,4 @@
 
 - Kaggle：Chicago Divvy Bicycle Sharing Data — https://www.kaggle.com/datasets/yingwurenjian/chicago-divvy-bicycle-sharing-data
 
-原始資料 `data.csv` 約 2GB，超過 GitHub 單檔上限，壓縮後放在 Releases：https://github.com/ben806348-creator/Case2_Bicycle_Sharing/releases/tag/data-v1 （下載 `sharingbike_data.zip` 解壓到這個資料夾）
+原始資料 `data.csv` 約 2GB，超過 GitHub 單檔上限，壓縮後放在 Releases：https://github.com/ben806348-creator/IoT_Course/releases/tag/data-v1 （下載 `sharingbike_data.zip` 解壓到這個資料夾）

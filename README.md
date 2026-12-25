@@ -16,8 +16,8 @@
 
 超過 GitHub 單檔 100MB 上限的資料，壓縮後放在 Releases：
 
-- Case 2 `data.csv`（2GB）→ [Case2_Bicycle_Sharing / data-v1](https://github.com/ben806348-creator/Case2_Bicycle_Sharing/releases/tag/data-v1)
-- Case 3 `data/`（1.6GB）→ [Case3_Delivery / data-v1](https://github.com/ben806348-creator/Case3_Delivery/releases/tag/data-v1)
+- Case 2 `data.csv`（2GB）→ [Releases / data-v1](https://github.com/ben806348-creator/IoT_Course/releases/tag/data-v1)
+- Case 3 `data/`（1.6GB）→ [Releases / data-v1](https://github.com/ben806348-creator/IoT_Course/releases/tag/data-v1)
 
 ## 沒有上傳的檔案
 
