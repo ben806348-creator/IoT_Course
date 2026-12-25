@@ -1,8 +1,8 @@
-# HW1｜Airbnb 台北房價分析
+# Case 1｜Airbnb 台北房價分析
 
-物聯網與大數據策略課程作業 1。以台北市 Airbnb 房源資料，分析影響房價的因素，並比較多種迴歸模型的預測表現。
+物聯網與大數據策略課程 Case 1。以台北市 Airbnb 房源資料，分析影響房價的因素，並比較多種迴歸模型的預測表現。
 
-**網頁報告**：https://ben806348-creator.github.io/airbnb/
+**網頁報告**：https://ben806348-creator.github.io/Case1_Airbnb/
 
 ## 檔案
 
