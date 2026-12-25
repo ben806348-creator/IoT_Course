@@ -2,7 +2,7 @@
 
 物聯網與大數據策略課程 Case 4。以物聯網智慧電網資料（8,737 筆每小時觀測）建立人工神經網路（ANN），預測住宅用電量與尖峰負載，並與參考論文的做法比較。
 
-**網頁報告**：https://ben806348-creator.github.io/Case4_Intelligent_Energy/
+**網頁報告**：https://ben806348-creator.github.io/IoT_Course/Case4_Intelligent_Energy/
 
 ## 檔案
 

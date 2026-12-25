@@ -2,7 +2,7 @@
 
 物聯網與大數據策略課程 Case 3。使用菜鳥網絡公開的 LaDe 末端物流資料集，做探索性分析、到達時間（ETA）預測，以及取件/派件路線預測（Graph2Route、CPRoute、STG 等模型）。
 
-**網頁報告**：https://ben806348-creator.github.io/Case3_Delivery/
+**網頁報告**：https://ben806348-creator.github.io/IoT_Course/Case3_Delivery/
 
 ## 檔案
 
@@ -27,6 +27,6 @@
 - 論文：Wu, L., Wen, H., et al. *LaDe: The First Comprehensive Last-mile Delivery Dataset from Industry.* KDD 2024. — https://arxiv.org/abs/2306.10675 （Hugging Face 論文頁：https://huggingface.co/papers/2306.10675）
 - 官方程式碼：https://github.com/wenhaomin/LaDe
 
-原始資料 `data/`（約 1.6GB）壓縮後放在 Releases：https://github.com/ben806348-creator/Case3_Delivery/releases/tag/data-v1 （`lade_delivery_data.zip`、`lade_pickup_data.zip`，解壓到 repo 根目錄），也可以直接從 Hugging Face 下載。
+原始資料 `data/`（約 1.6GB）壓縮後放在 Releases：https://github.com/ben806348-creator/Case3_Delivery/releases/tag/data-v1 （`lade_delivery_data.zip`、`lade_pickup_data.zip`，解壓到這個資料夾），也可以直接從 Hugging Face 下載。
 
 本機另有 LaDe 論文 PDF 與第 5 週課程講義，屬於他人著作，沒有上傳，論文請見上方 arXiv 連結。
