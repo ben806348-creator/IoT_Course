@@ -1,0 +1,6 @@
+.ipynb_checkpoints/
+__pycache__/
+# 1.6GB 原始資料：放在 GitHub Releases
+data/
+# 他人著作（論文、課程講義），只附連結
+LaDe*.pdf
