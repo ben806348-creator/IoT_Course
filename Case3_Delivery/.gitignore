@@ -2,5 +2,5 @@
 __pycache__/
 # 1.6GB 原始資料：放在 GitHub Releases
 data/
-# 他人著作（論文、課程講義），只附連結
-LaDe*.pdf
+# 課程講義是老師的著作，不公開
+LaDe_Digital_Logistics*.pdf

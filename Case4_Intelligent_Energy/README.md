@@ -16,5 +16,5 @@
 
 ## 資料集與參考文獻
 
-- 資料集：Kaggle IoT-Enabled Smart Grid Dataset（`iiot_smart_grid_dataset.csv`）
+- 資料集：[Kaggle IoT-Enabled Smart Grid Dataset](https://www.kaggle.com/datasets/ziya07/iot-enabled-smart-grid-dataset)（CC0），原始檔 `iiot_smart_grid_dataset.csv` 已放在這個資料夾
 - 參考論文：Mohamed, A., Ismail, I., & AlDaraawi, M. (2025). *IoT-Driven Intelligent Energy Management: Leveraging Smart Monitoring Applications and Artificial Neural Networks (ANN) for Sustainable Practices.* Computers, 14(7), 269. — https://doi.org/10.3390/computers14070269

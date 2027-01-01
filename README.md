@@ -19,10 +19,16 @@
 - Case 2 `data.csv`（2GB）→ [Releases / data-v1](https://github.com/ben806348-creator/IoT_Course/releases/tag/data-v1)
 - Case 3 `data/`（1.6GB）→ [Releases / data-v1](https://github.com/ben806348-creator/IoT_Course/releases/tag/data-v1)
 
-## 沒有上傳的檔案
+## 重新執行
 
-- Case 3 的 LaDe 論文 PDF 與第 5 週課程講義：他人著作，只附連結（[arXiv 2306.10675](https://arxiv.org/abs/2306.10675)）
-- Case 5 的資料 `healthmonitoringandfalldetection.csv`：在 Google 雲端的 data/iot 資料夾
+1. 下載整個 repo：`git clone https://github.com/ben806348-creator/IoT_Course.git`
+2. Case 2、3 另外從 Releases 下載壓縮檔，解壓到各自的資料夾；其他作業的資料已在資料夾內，Case 6 會從 Kaggle 自動下載
+3. 在該作業的資料夾裡開啟筆記本執行（路徑都是相對路徑）。在 Colab 執行時，先把資料檔上傳到工作目錄
+
+## 第三方資料
+
+- Case 3 的 LaDe 論文 PDF：Wu et al., *LaDe: The First Comprehensive Last-mile Delivery Dataset from Industry*，[arXiv 2306.10675](https://arxiv.org/abs/2306.10675)，[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)，未修改
+- 第 5 週課程講義是老師的著作，沒有公開
 
 ## 其他
 

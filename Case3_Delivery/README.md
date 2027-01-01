@@ -29,4 +29,4 @@
 
 原始資料 `data/`（約 1.6GB）壓縮後放在 Releases：https://github.com/ben806348-creator/IoT_Course/releases/tag/data-v1 （`lade_delivery_data.zip`、`lade_pickup_data.zip`，解壓到這個資料夾），也可以直接從 Hugging Face 下載。
 
-本機另有 LaDe 論文 PDF 與第 5 週課程講義，屬於他人著作，沒有上傳，論文請見上方 arXiv 連結。
+LaDe 論文 PDF 已放在這個資料夾（CC BY-NC-SA 4.0，未修改）；第 5 週課程講義是老師的著作，沒有公開。
